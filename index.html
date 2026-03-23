@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMGM RAF Campaign Report — Rest of World</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark-blue: #000B50;
+  --mid-blue: #2C5FAD;
+  --light-blue: #00B3EB;
+  --bright-blue: #22FFFF;
+  --red: #DF1737;
+  --green: #00D930;
+  --amber: #FF9D24;
+  --bg: #F7F8FC;
+  --card: #FFFFFF;
+  --text: #1A1D2E;
+  --text-secondary: #5F6479;
+  --border: #E8EAF0;
+  --section-gap: 64px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--dark-blue);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 24px; overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  color: rgba(255,255,255,0.55); text-decoration: none;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+  padding: 14px 12px; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  border-bottom-color: var(--light-blue);
+}
+
+/* HERO */
+.hero {
+  background: var(--dark-blue);
+  padding: 48px 24px 56px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,179,235,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+.hero-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--light-blue);
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: 32px; font-weight: 800; color: #fff;
+  margin-bottom: 6px; letter-spacing: -0.02em;
+}
+.hero-sub { color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 400; }
+
+/* KPI STRIP */
+.kpi-strip {
+  max-width: 1200px; margin: -28px auto 0; padding: 0 24px;
+  position: relative; z-index: 10;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+}
+.kpi-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 3px rgba(0,11,80,0.06), 0 8px 24px rgba(0,11,80,0.04);
+  border: 1px solid var(--border);
+}
+.kpi-card .kpi-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.kpi-card .kpi-value {
+  font-size: 26px; font-weight: 800; color: var(--dark-blue);
+  letter-spacing: -0.02em; line-height: 1.1;
+}
+.kpi-card .kpi-sub {
+  font-size: 12px; color: var(--text-secondary); margin-top: 4px;
+}
+
+/* SECTIONS */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+section { padding-top: var(--section-gap); }
+.section-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px;
+}
+.section-num {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dark-blue); color: #fff;
+  font-size: 13px; font-weight: 700;
+  border-radius: 8px; flex-shrink: 0;
+}
+.section-title {
+  font-size: 20px; font-weight: 700; color: var(--dark-blue);
+  letter-spacing: -0.01em;
+}
+
+/* CARDS & PANELS */
+.panel {
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0,11,80,0.04);
+  margin-bottom: 20px;
+}
+.panel-title {
+  font-size: 14px; font-weight: 700; color: var(--dark-blue);
+  margin-bottom: 16px;
+}
+
+/* GRID LAYOUTS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+/* OVERVIEW ITEMS */
+.overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ov-item {
+  padding: 16px 20px;
+  background: var(--bg); border-radius: 10px;
+}
+.ov-item .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); font-weight: 600; }
+.ov-item .ov-val { font-size: 15px; font-weight: 700; color: var(--dark-blue); margin-top: 4px; }
+
+/* ov-item tooltips */
+.ov-item[data-tip] {
+  position: relative; cursor: help;
+}
+.ov-item[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #fff; color: var(--text);
+  font-size: 11.5px; font-weight: 400; line-height: 1.5;
+  padding: 10px 14px; border-radius: 8px;
+  width: 220px;
+  box-shadow: 0 4px 6px rgba(0,11,80,0.06), 0 10px 30px rgba(0,11,80,0.1);
+  border: 1px solid var(--border);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  pointer-events: none; z-index: 50;
+  text-transform: none; letter-spacing: 0;
+}
+.ov-item[data-tip]:hover::after {
+  opacity: 1; visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* FLAGS */
+.flag-item {
+  display: flex; gap: 14px; padding: 14px 16px;
+  border-radius: 10px; margin-bottom: 10px;
+  align-items: flex-start;
+}
+.flag-item:last-child { margin-bottom: 0; }
+.flag-red { background: rgba(223,23,55,0.05); border-left: 3px solid var(--red); }
+.flag-amber { background: rgba(255,157,36,0.05); border-left: 3px solid var(--amber); }
+.flag-grey { background: rgba(95,100,121,0.05); border-left: 3px solid #99A; }
+.flag-blue { background: rgba(0,179,235,0.05); border-left: 3px solid var(--light-blue); }
+.flag-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 1px;
+}
+.flag-red .flag-icon { background: var(--red); }
+.flag-amber .flag-icon { background: var(--amber); }
+.flag-grey .flag-icon { background: #99A; }
+.flag-blue .flag-icon { background: var(--light-blue); }
+.flag-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.flag-desc { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; line-height: 1.5; }
+
+/* FUNNEL */
+.funnel { display: flex; flex-direction: column; gap: 0; align-items: center; padding: 20px 0; overflow: visible; }
+.funnel-step {
+  display: flex; align-items: center; gap: 20px; width: 100%;
+  padding: 0 20px; position: relative; z-index: 1;
+}
+.funnel-bar-wrap { flex: 1; position: relative; overflow: visible; }
+.funnel-bar {
+  height: 52px; border-radius: 8px;
+  display: flex; align-items: center; padding: 0 20px;
+  position: relative; transition: all 0.3s ease;
+}
+.funnel-bar:hover { filter: brightness(1.05); transform: scaleX(1.01); }
+/* Funnel bar tooltips */
+.funnel-bar[data-tip] { cursor: help; }
+.funnel-bar[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 8px); left: 20px;
+  background: #fff; color: var(--text);
+  font-size: 11.5px; font-weight: 400; line-height: 1.5;
+  padding: 10px 14px; border-radius: 8px;
+  width: 260px;
+  box-shadow: 0 4px 6px rgba(0,11,80,0.06), 0 10px 30px rgba(0,11,80,0.1);
+  border: 1px solid var(--border);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  pointer-events: none; z-index: 999;
+}
+.funnel-bar[data-tip]:hover {
+  z-index: 998; filter: brightness(1.05);
+}
+.funnel-step:hover {
+  z-index: 100;
+}
+.funnel-bar[data-tip]:hover::after {
+  opacity: 1; visibility: visible;
+}
+.funnel-bar-label { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; }
+.funnel-bar-value { font-size: 13px; font-weight: 700; color: #fff; position: absolute; right: 16px; }
+.funnel-drop {
+  text-align: center; padding: 6px 0;
+  font-size: 11px; color: var(--red); font-weight: 600;
+  position: relative; z-index: 0;
+}
+.funnel-drop-arrow { font-size: 16px; line-height: 1; }
+
+/* COUNTRY CARDS */
+.country-card { text-align: center; }
+.country-flag { font-size: 36px; margin-bottom: 8px; }
+.country-name { font-size: 16px; font-weight: 700; color: var(--dark-blue); margin-bottom: 16px; }
+.country-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+.cs-item { padding: 12px 14px; background: var(--bg); border-radius: 8px; }
+.cs-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); font-weight: 600; }
+.cs-val { font-size: 17px; font-weight: 800; color: var(--dark-blue); margin-top: 2px; }
+.cs-val.green { color: #0A8F2C; }
+.cs-val.blue { color: var(--mid-blue); }
+
+/* Stat item tooltips */
+.cs-item[data-tip] {
+  position: relative; cursor: help;
+}
+.cs-item[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #fff; color: var(--text);
+  font-size: 11.5px; font-weight: 400; line-height: 1.5;
+  padding: 10px 14px; border-radius: 8px;
+  width: 220px;
+  box-shadow: 0 4px 6px rgba(0,11,80,0.06), 0 10px 30px rgba(0,11,80,0.1);
+  border: 1px solid var(--border);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  pointer-events: none; z-index: 50;
+  text-transform: none; letter-spacing: 0;
+}
+.cs-item[data-tip]:hover::after {
+  opacity: 1; visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* TABLES */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12.5px;
+}
+th {
+  text-align: left; padding: 10px 14px;
+  font-weight: 700; font-size: 10.5px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border);
+  background: var(--bg);
+  cursor: pointer; user-select: none;
+  white-space: nowrap;
+}
+th:hover { color: var(--dark-blue); }
+th .sort-icon { font-size: 10px; margin-left: 4px; opacity: 0.4; }
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+tr:hover td { background: rgba(0,179,235,0.03); }
+.td-right { text-align: right; font-variant-numeric: tabular-nums; }
+.tag {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 4px; font-size: 10.5px; font-weight: 600;
+}
+.tag-my { background: rgba(44,95,173,0.1); color: var(--mid-blue); }
+.tag-id { background: rgba(0,179,235,0.1); color: #0090BE; }
+.tag-other { background: rgba(95,100,121,0.1); color: var(--text-secondary); }
+
+/* INSIGHT CARDS */
+.insight-card {
+  padding: 20px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  margin-bottom: 14px;
+}
+.insight-card.positive { border-left: 4px solid var(--green); }
+.insight-card.negative { border-left: 4px solid var(--red); }
+.insight-card.action { border-left: 4px solid var(--light-blue); }
+.insight-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+}
+.positive .insight-tag { background: rgba(0,217,48,0.1); color: #0A8F2C; }
+.negative .insight-tag { background: rgba(223,23,55,0.1); color: var(--red); }
+.action .insight-tag { background: rgba(0,179,235,0.1); color: #0080B0; }
+.insight-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.insight-body { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+/* MANAGEMENT SUMMARY */
+.mgmt-box {
+  background: var(--dark-blue); border-radius: 14px;
+  padding: 32px 36px; color: #fff;
+}
+.mgmt-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--bright-blue); }
+.mgmt-item {
+  display: flex; gap: 12px; margin-bottom: 14px;
+  font-size: 13.5px; line-height: 1.55;
+}
+.mgmt-item:last-child { margin-bottom: 0; }
+.mgmt-bullet {
+  width: 6px; height: 6px; min-width: 6px;
+  background: var(--light-blue); border-radius: 50%;
+  margin-top: 8px;
+}
+.mgmt-item strong { color: var(--bright-blue); }
+
+/* RAW DATA COLLAPSE */
+.collapse-btn {
+  width: 100%; padding: 14px 20px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  color: var(--dark-blue); transition: all 0.2s;
+  margin-bottom: 8px;
+}
+.collapse-btn:hover { background: var(--bg); }
+.collapse-btn .arrow { transition: transform 0.2s; }
+.collapse-btn.open .arrow { transform: rotate(180deg); }
+.collapse-content {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease;
+  margin-bottom: 16px;
+}
+.collapse-content.open { max-height: 600px; overflow: auto; }
+.search-input {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 8px;
+  font-family: inherit; font-size: 13px;
+  margin-bottom: 12px; outline: none;
+}
+.search-input:focus { border-color: var(--light-blue); box-shadow: 0 0 0 3px rgba(0,179,235,0.1); }
+
+/* CHART CONTAINER */
+.chart-container { position: relative; height: 280px; }
+.chart-container-sm { position: relative; height: 220px; }
+
+/* FOOTER */
+footer {
+  margin-top: 80px; padding: 28px 24px;
+  text-align: center;
+  font-size: 11px; color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* TOOLTIPS */
+.has-tooltip {
+  position: relative; cursor: help;
+}
+.has-tooltip::after {
+  content: 'ⓘ';
+  position: absolute; top: 10px; right: 12px;
+  font-size: 13px; color: #CC1042;
+  opacity: 0.6; transition: opacity 0.2s;
+}
+.has-tooltip:hover::after { opacity: 1; }
+.has-tooltip:hover { border-color: var(--light-blue); }
+.has-tooltip .tooltip {
+  position: absolute; top: calc(100% + 10px); left: 50%;
+  transform: translateX(-50%); z-index: 200;
+  background: #FFFFFF; color: var(--text);
+  font-size: 12px; font-weight: 400; line-height: 1.55;
+  padding: 16px 20px; border-radius: 12px;
+  width: 300px; max-width: 90vw;
+  box-shadow: 0 4px 6px rgba(0,11,80,0.06), 0 12px 40px rgba(0,11,80,0.12);
+  border: 1px solid var(--border);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  transform: translateX(-50%) translateY(-4px);
+  pointer-events: none;
+}
+.has-tooltip .tooltip::after {
+  content: '';
+  position: absolute; bottom: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom-color: #FFFFFF;
+}
+.has-tooltip:hover .tooltip {
+  opacity: 1; visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+/* Pinned state — click to lock tooltip open */
+.has-tooltip.pinned .tooltip {
+  opacity: 1; visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.has-tooltip.pinned { border-color: var(--light-blue); }
+.has-tooltip.pinned::after { opacity: 1; }
+.has-tooltip.pinned .tooltip::before {
+  content: 'Click card again to close · Text is selectable';
+  display: block;
+  font-size: 10px; font-weight: 600; color: #fff;
+  background: var(--mid-blue);
+  padding: 4px 10px; border-radius: 5px;
+  margin: -4px -4px 10px -4px;
+  text-align: center; letter-spacing: 0.02em;
+}
+.tooltip-title {
+  font-weight: 700; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--mid-blue);
+  margin-bottom: 6px;
+}
+.tooltip-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+.tooltip-row {
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; padding: 2px 0;
+}
+.tooltip-row .t-label { color: var(--text-secondary); }
+.tooltip-row .t-val { font-weight: 700; color: var(--dark-blue); text-align: right; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+  .grid-2, .grid-3, .overview-grid, .country-stats { grid-template-columns: 1fr; }
+  #quality .section-header + div { grid-template-columns: 1fr 1fr !important; }
+  #insights .section-header + div { grid-template-columns: 1fr !important; }
+  #insights .section-header + div > div[style*="grid-column"] { grid-column: span 1 !important; }
+}
+@media (max-width: 600px) {
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 24px; }
+}
+.tag-ge { background: rgba(44,95,173,0.1); color: var(--mid-blue); }
+.tag-th { background: rgba(0,179,235,0.1); color: #0090BE; }
+.tag-ot { background: rgba(95,100,121,0.1); color: var(--text-secondary); }
+/* RoW-specific classes (only classes not in MY/ID CSS) */
+section{max-width:1200px;margin:0 auto;padding:0 24px;padding-top:var(--section-gap);}
+.nav{position:sticky;top:0;z-index:100;background:var(--dark-blue);padding:0 24px;display:flex;gap:4px;overflow-x:auto;box-shadow:0 2px 12px rgba(0,11,80,0.15);}
+.nav a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:11px;font-weight:600;padding:14px;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:0.03em;}
+.nav a:hover,.nav a.active{color:#fff;border-bottom-color:var(--bright-blue);}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1200px;margin:-28px auto 0;padding:0 20px;position:relative;z-index:10;}
+.dq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.cs-card{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:22px;box-shadow:0 1px 3px rgba(0,11,80,0.04);}.cs-card h3{font-size:16px;font-weight:800;color:var(--dark-blue);margin-bottom:14px;}
+.cs-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.key-fin{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}.kf-card{background:var(--bg);border-radius:10px;padding:14px;text-align:center;}.kf-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-secondary);margin-bottom:4px;}.kf-val{font-size:20px;font-weight:800;color:var(--dark-blue);}
+table.team{width:100%;border-collapse:collapse;font-size:12px;}table.team th{text-align:left;padding:10px 12px;background:var(--dark-blue);color:#fff;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;cursor:pointer;}table.team td{padding:10px 12px;border-bottom:1px solid var(--border);}table.team tr:hover{background:rgba(0,179,235,0.04);}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.mgmt{background:linear-gradient(135deg,var(--dark-blue) 0%,var(--mid-blue) 100%);border-radius:16px;padding:32px;color:#fff;}.mgmt h3{font-size:18px;font-weight:800;margin-bottom:6px;}.mgmt-sub{color:rgba(255,255,255,0.6);font-size:12px;margin-bottom:20px;}
+.collapse-btn {
+  width: 100%; padding: 14px 20px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  color: var(--dark-blue); margin-bottom: 8px; transition: background 0.2s;
+}
+.collapse-btn:hover { background: var(--bg); }
+.collapse-btn .arrow { transition: transform 0.2s; }
+.collapse-btn.open .arrow { transform: rotate(180deg); }
+.collapse-content {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease;
+  margin-bottom: 16px;
+}
+.collapse-content.open { max-height: 600px; overflow: auto; }
+.search-input {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 8px;
+  font-family: inherit; font-size: 13px;
+  margin-bottom: 12px; outline: none;
+}
+.search-input:focus { border-color: var(--light-blue); box-shadow: 0 0 0 3px rgba(0,179,235,0.1); }
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr);}.dq-grid,.insight-grid,.cs-grid,.overview-grid,.grid-3{grid-template-columns:1fr;}.chart-grid{grid-template-columns:1fr;}.key-fin{grid-template-columns:repeat(2,1fr);}}
+</style>
+
+</head>
+<body>
+<nav class="nav" id="nav"><a href="#overview">Overview</a><a href="#quality">Data Quality</a><a href="#funnel">Funnel</a><a href="#regions">Regions</a><a href="#team">Sales Team</a><a href="#trends">Trends</a><a href="#insights">Insights</a><a href="#summary">Summary</a><a href="#rawdata">Raw Data</a></nav>
+<div class="hero"><h1>TMGM Refer-a-Friend Campaign Report</h1><p class="hero-sub">Rest of World &nbsp;·&nbsp; 1 October 2024 — 23 March 2026</p></div>
+
+<!-- KPI CARDS -->
+<div class="kpi-row">
+  <div class="kpi-card has-tooltip" onclick="this.classList.toggle('pinned')"><div class="kpi-label">Registered Inviters</div><div class="kpi-value">4,295</div><div class="kpi-sub">271 active (6.3%)</div>
+    <div class="tooltip"><div class="tooltip-title">Registered Inviters</div><div style="margin-bottom:6px;">Total users who signed up for the RAF program.</div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">Total in dataset</span><span class="t-val">4,295</span></div><div class="tooltip-row"><span class="t-label">Active (produced referrals)</span><span class="t-val">271</span></div><div class="tooltip-row"><span class="t-label">Dormant</span><span class="t-val">4,024</span></div><hr class="tooltip-divider"><div style="font-size:11px;margin-bottom:8px;font-weight:600;color:var(--dark-blue);">Region grouping (by sales code prefix):</div><div style="background:rgba(0,179,235,0.06);border-radius:8px;padding:8px 10px;margin-bottom:6px;"><div style="font-size:10px;font-weight:700;color:var(--light-blue);">Global/Europe</div><div style="font-size:10px;color:var(--text-secondary);">8001 — MarioRomeo, TrevorHoworth, RowlandSlater etc.</div></div><div style="background:rgba(0,179,235,0.06);border-radius:8px;padding:8px 10px;margin-bottom:6px;"><div style="font-size:10px;font-weight:700;color:var(--light-blue);">Thailand</div><div style="font-size:10px;color:var(--text-secondary);">7007 — KobA, OrmP, TaiH etc.</div></div><div style="background:rgba(0,179,235,0.06);border-radius:8px;padding:8px 10px;margin-bottom:6px;"><div style="font-size:10px;font-weight:700;color:var(--light-blue);">Other</div><div style="font-size:10px;color:var(--text-secondary);">6001, 7001, 2002, 2005, 7006, 7008, TM, BO etc.</div></div><hr class="tooltip-divider"><div style="font-size:10.5px;color:#CC1042;font-style:italic;line-height:1.5;">⚠ Data team confirmed: sales codes are not strictly assigned by country. Region grouping is approximate. Note: 62.6% of inviters have MY/ID sales codes — inviter file is not filtered to RoW.</div></div></div>
+  <div class="kpi-card has-tooltip" onclick="this.classList.toggle('pinned')"><div class="kpi-label">Referred Invitees</div><div class="kpi-value">414</div><div class="kpi-sub">Excl. 17 test accounts</div>
+    <div class="tooltip"><div class="tooltip-title">Referred Invitees</div><div style="margin-bottom:6px;">New users registered via referral link.</div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">Raw count</span><span class="t-val">431</span></div><div class="tooltip-row"><span class="t-label">Test removed</span><span class="t-val">17 ($17,650 FTD)</span></div><div class="tooltip-row"><span class="t-label">Clean total</span><span class="t-val">414</span></div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">Self-referrals</span><span class="t-val">1</span></div><div class="tooltip-row"><span class="t-label">Multi-account flagged</span><span class="t-val">25</span></div></div></div>
+  <div class="kpi-card has-tooltip" onclick="this.classList.toggle('pinned')"><div class="kpi-label">First Time Deposits</div><div class="kpi-value">$119,033</div><div class="kpi-sub">Avg $730 per depositor</div>
+    <div class="tooltip"><div class="tooltip-title">First Time Deposits</div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">Total FTD</span><span class="t-val">$119,032.69</span></div><div class="tooltip-row"><span class="t-label">Avg per depositor</span><span class="t-val">$730.26</span></div><div class="tooltip-row"><span class="t-label">Median</span><span class="t-val">$278.86</span></div></div></div>
+  <div class="kpi-card has-tooltip" onclick="this.classList.toggle('pinned')"><div class="kpi-label">Deposit Conversion</div><div class="kpi-value">39.4%</div><div class="kpi-sub">163 of 414 invitees</div>
+    <div class="tooltip"><div class="tooltip-title">Deposit Conversion Rate</div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">Global/Europe</span><span class="t-val">40.6%</span></div><div class="tooltip-row"><span class="t-label">Thailand</span><span class="t-val">57.1%</span></div><div class="tooltip-row"><span class="t-label">Other</span><span class="t-val">28.3%</span></div></div></div>
+  <div class="kpi-card has-tooltip" onclick="this.classList.toggle('pinned')"><div class="kpi-label">Total Rewards Paid</div><div class="kpi-value">$5,250</div><div class="kpi-sub">22.7x FTD-to-Cost ratio</div>
+    <div class="tooltip"><div class="tooltip-title">Campaign Cost</div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">Inviter rewards</span><span class="t-val">$3,150</span></div><div class="tooltip-row"><span class="t-label">Invitee rewards</span><span class="t-val">$2,100</span></div><div class="tooltip-row"><span class="t-label">Total cost</span><span class="t-val">$5,250</span></div><hr class="tooltip-divider"><div class="tooltip-row"><span class="t-label">FTD-to-Cost</span><span class="t-val">22.7x</span></div><div class="tooltip-row"><span class="t-label">Cost per depositor</span><span class="t-val">$32.21</span></div><div class="tooltip-row"><span class="t-label">Inviters rewarded</span><span class="t-val">19 of 4,295</span></div><hr class="tooltip-divider"><div style="font-size:11px;color:var(--text-secondary);font-style:italic;">⚠ Redeemed rewards only. 19 of 31 qualifying invitees haven't redeemed. Actual earned rewards may be higher.</div></div></div>
+</div>
+
+<!-- 1. DATA OVERVIEW -->
+<section id="overview"><div class="section-header"><div class="section-num">1</div><div class="section-title">Data Overview</div></div>
+<div class="panel">
+  <div class="overview-grid">
+    <div class="ov-item"><div class="ov-label">Campaign</div><div class="ov-val">Refer-a-Friend (RAF)</div></div>
+    <div class="ov-item"><div class="ov-label">Period</div><div class="ov-val">1 October 2024 — 23 March 2026</div></div>
+    <div class="ov-item"><div class="ov-label">Duration</div><div class="ov-val">~18 months</div></div>
+    <div class="ov-item"><div class="ov-label">Region</div><div class="ov-val">Rest of World (non-MY/ID)</div></div>
+    <div class="ov-item"><div class="ov-label">Data Sources</div><div class="ov-val">2 files: Invitees (431 rows) + Inviters (4,343 rows)</div></div>
+    <div class="ov-item"><div class="ov-label">Records After Cleaning</div><div class="ov-val">414 invitees (17 test removed)</div></div>
+  </div>
+  <div style="margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);">
+    <div class="panel-title">Available Metrics</div>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">
+      <strong>Invitee file:</strong> User ID, Name, Email, Invitation Time, Sales Code, Beginner Task Status, First Time Deposit (USD), Rewards Redeemed, Corresponding Inviter details.
+    </p>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-top: 10px;">
+      <strong>Inviter file:</strong> User ID, Name, Email, Sales Code, Refer Code, Valid Invitations count, Invitees' Rewards Received count, Total Rewards Redeemed (USD).
+    </p>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-top: 10px;">
+      <strong>Not available:</strong> Trading volume, lot size, post-FTD activity, retention, or explicit country column. Region inferred from sales code prefix (data team confirmed sales codes are not strictly assigned by country — approximation only). Note: inviter file is not filtered to RoW (62.6% have MY/ID sales codes).
+    </p>
+  </div>
+</div></section>
+
+<!-- 2. DATA QUALITY -->
+<section id="quality"><div class="section-header"><div class="section-num">2</div><div class="section-title">Data Quality & Integrity Flags</div></div>
+<div class="dq-grid">
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(10,143,44,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">🧹</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);">Resolved</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Test Accounts Removed</div><div style="font-size:26px;font-weight:800;color:var(--green);margin-bottom:6px;">17 <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">records excluded</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">Key: "etung test" ($10,000), "RIVER TEST" ($5,000), "rf rf" ($1,000), "Test test test" ($1,000). Total test FTD removed: $17,650.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--green);">$17,650 test FTD would have inflated totals by 14.8%</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(0,179,235,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">👥</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--light-blue);">Low Severity</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Multi-Account Registrations</div><div style="font-size:26px;font-weight:800;color:var(--light-blue);margin-bottom:6px;">25 <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">accounts from 12 people</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">1 person with 3 accounts (mirko lamacchia, $100 FTD). Rest are duplicates with mostly $0. Total flagged FTD: $763. Much milder than MY/ID.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--light-blue);">Low impact — $763 flagged (0.6% of total)</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(10,143,44,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">🔁</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);">Minimal</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Self-Referrals</div><div style="font-size:26px;font-weight:800;color:var(--green);margin-bottom:6px;">1 <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">case only</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">Sobia Ikram ($217.62 FTD) under 8001_TrevorHoworth. Much cleaner than MY/ID (15 self-referrals).</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--green);">Negligible impact</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(0,179,235,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">⏱️</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0A8F2C;">Confirmed</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">"Invalid" = 90-Day Timer Expired</div><div style="font-size:26px;font-weight:800;color:var(--light-blue);margin-bottom:6px;">53% <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">of invitees (219 of 414)</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">Confirmed: 106 deposited $42,302 but timed out on 10-lot trading volume within 90 days.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--light-blue);">Real clients who ran out of time on trading volume</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(0,179,235,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">🌍</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--light-blue);">Data Note</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Inviter File Not Filtered to RoW</div><div style="font-size:26px;font-weight:800;color:var(--light-blue);margin-bottom:6px;">62.6% <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">have MY/ID sales codes</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">Inviter file (4,295 rows) contains all regions. Only the invitee file (414 rows) is RoW-filtered.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--light-blue);">Invitee-level analysis is unaffected</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(223,23,55,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">⚠️</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--red);">Confirmed Limitation</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Sales Codes ≠ Country</div><div style="font-size:26px;font-weight:800;color:var(--red);margin-bottom:6px;">⚠ <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">Region breakdown is approximate</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">Data team confirmed: sales codes are not strictly by country. 8001 (82%) represents mostly European clients based on names.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--red);">→ RTC request recommended for client country column</div></div>
+</div></section>
+
+<!-- 3. FUNNEL -->
+<section id="funnel">
+<div class="section-header">
+  <div class="section-num">3</div>
+  <div class="section-title">Referral Funnel & Key Metrics</div>
+</div>
+<div class="panel">
+  <div class="panel-title">Conversion Pipeline</div>
+  <div class="funnel">
+    <div class="funnel-step">
+      <div class="funnel-bar-wrap">
+        <div class="funnel-bar" data-tip="Users who signed up for RAF and received a referral code. The inviter file is not filtered to RoW (62.6% have MY/ID codes). 271 unique inviters produced referrals in the invitee dataset." style="width:100%; background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));">
+          <span class="funnel-bar-label">Registered Inviters: 271 active of 4,295</span>
+          <span class="funnel-bar-value"></span>
+        </div>
+      </div>
+    </div>
+    <div class="funnel-drop"><div class="funnel-drop-arrow">↓</div>Only 6.3% generated a referral</div>
+    <div class="funnel-step">
+      <div class="funnel-bar-wrap">
+        <div class="funnel-bar" data-tip="New users who registered through a referral link. 17 test accounts excluded from the original 431." style="width:60%; background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));">
+          <span class="funnel-bar-label">Referred Invitees</span>
+          <span class="funnel-bar-value">414</span>
+        </div>
+      </div>
+    </div>
+    <div class="funnel-drop"><div class="funnel-drop-arrow">↓</div>39.4% deposited</div>
+    <div class="funnel-step">
+      <div class="funnel-bar-wrap">
+        <div class="funnel-bar" data-tip="Invitees who made a First Time Deposit > $0. Total FTD from these 163 depositors = $119,033." style="width:35%; background: linear-gradient(135deg, var(--light-blue), #00D0FF);">
+          <span class="funnel-bar-label">Deposited (FTD &gt; $0)</span>
+          <span class="funnel-bar-value">163</span>
+        </div>
+      </div>
+    </div>
+    <div class="funnel-drop"><div class="funnel-drop-arrow">↓</div>19.0% of depositors completed task</div>
+    <div class="funnel-step">
+      <div class="funnel-bar-wrap">
+        <div class="funnel-bar" data-tip="Invitees who completed FTD + 10 lots trading volume within 90 days. 19.0% of depositors — 6.3x better than MY/ID (3.0%)." style="width:15%; background: linear-gradient(135deg, var(--bright-blue), #00FFD0); min-width: 200px;">
+          <span class="funnel-bar-label" style="color: var(--dark-blue);">Completed Beginner Task</span>
+          <span class="funnel-bar-value" style="color: var(--dark-blue);">31</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);">
+    <div class="panel-title">Key Financials</div>
+    <div class="overview-grid" style="grid-template-columns: repeat(4,1fr);">
+      <div class="ov-item" data-tip="Sum of all First Time Deposit amounts (USD) from referred invitees who deposited."><div class="ov-label">Total FTD</div><div class="ov-val">$119,033</div></div>
+      <div class="ov-item" data-tip="Total FTD ÷ number of depositors (163). Only invitees with FTD > $0 are included."><div class="ov-label">Avg FTD (Depositors)</div><div class="ov-val">$730.26</div></div>
+      <div class="ov-item" data-tip="Middle value when all depositor FTDs are sorted. Less affected by outliers than the average."><div class="ov-label">Median FTD</div><div class="ov-val">$278.86</div></div>
+      <div class="ov-item" data-tip="Combined rewards redeemed by inviters ($3,150) and invitees ($2,100). Total campaign cost."><div class="ov-label">Total Rewards Paid</div><div class="ov-val">$5,250</div></div>
+    </div>
+    <div class="overview-grid" style="grid-template-columns: repeat(4,1fr); margin-top: 12px;">
+      <div class="ov-item" data-tip="Total rewards redeemed by inviters for successfully referring qualified invitees."><div class="ov-label">Inviter Rewards</div><div class="ov-val">$3,150</div></div>
+      <div class="ov-item" data-tip="Total Beginner Task rewards redeemed by invitees upon completing deposit and trading milestones."><div class="ov-label">Invitee Rewards</div><div class="ov-val">$2,100</div></div>
+      <div class="ov-item" data-tip="Total FTD ($119,033) ÷ Total Rewards Paid ($5,250). Shows deposit value per reward dollar."><div class="ov-label">FTD-to-Cost Ratio</div><div class="ov-val" style="color: #0A8F2C;">22.7x</div></div>
+      <div class="ov-item" data-tip="Total Rewards Paid ($5,250) ÷ number of depositors (163). Average cost to acquire one depositing client."><div class="ov-label">Cost per Depositor</div><div class="ov-val">$32.21</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);">
+    <div class="panel-title">FTD Distribution</div>
+    <div class="chart-container-sm">
+      <canvas id="ftdChart"></canvas>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 4. REGIONS -->
+<section id="regions">
+<div class="section-header">
+  <div class="section-num">4</div>
+  <div class="section-title">Region Breakdown</div>
+</div>
+<div class="panel" style="margin-bottom:16px; padding:14px 20px; background:rgba(0,179,235,0.04); border:1px solid rgba(0,179,235,0.15); border-radius:10px; display:flex; align-items:flex-start; gap:10px;">
+  <span style="font-size:16px; line-height:1;">⚠️</span>
+  <p style="font-size:12px; color:var(--text-secondary); line-height:1.6; margin:0;">
+    <strong style="color:var(--dark-blue);">Disclaimer:</strong> The region labels below (Global/Europe, Thailand, Other) are based on sales code naming patterns, not confirmed desk assignments. For example, 8001-prefix codes have Western-sounding rep names so we labelled them "Global/Europe", while 7007 codes have Thai-sounding names. These are assumptions only — we'd need the data team or Sales Ops to confirm which prefix maps to which region/desk.
+  </p>
+</div>
+<div class="grid-3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+  <div class="panel country-card">
+    <div class="country-flag">🌍</div>
+    <div class="country-name">Global / Europe</div>
+    <div class="country-stats">
+      <div class="cs-item" data-tip="Sales code prefix 8001. Includes reps like MarioRomeo, TrevorHoworth, RowlandSlater."><div class="cs-label">Sales Code</div><div class="cs-val">8001</div></div>
+      <div class="cs-item" data-tip="New users who registered via a referral link under 8001-prefix sales codes."><div class="cs-label">Invitees Referred</div><div class="cs-val">340</div></div>
+      <div class="cs-item" data-tip="Invitees who made a first-time deposit > $0. Percentage = depositors ÷ total invitees."><div class="cs-label">Deposited</div><div class="cs-val green">138 (40.6%)</div></div>
+      <div class="cs-item" data-tip="Sum of all FTD amounts in USD from referred invitees in this region."><div class="cs-label">Total FTD</div><div class="cs-val blue">$101,943</div></div>
+      <div class="cs-item" data-tip="Average first-time deposit amount, calculated only from invitees who deposited (FTD > $0)."><div class="cs-label">Avg FTD / Depositor</div><div class="cs-val">$739</div></div>
+      <div class="cs-item" data-tip="Invitees who completed both FTD and 10-lot trading volume within 90 days."><div class="cs-label">Task Completed</div><div class="cs-val">20</div></div>
+      <div class="cs-item" data-tip="Total USD rewards redeemed by inviters in this region."><div class="cs-label">Rewards Paid</div><div class="cs-val">$1,300</div></div>
+      <div class="cs-item" data-tip="Cost efficiency ratio: Total FTD ÷ Total Rewards Paid. Higher = more deposit value per dollar spent."><div class="cs-label">FTD-to-Reward</div><div class="cs-val green">78.4x</div></div>
+    </div>
+  </div>
+  <div class="panel country-card">
+    <div class="country-flag">🇹🇭</div>
+    <div class="country-name">Thailand</div>
+    <div class="country-stats">
+      <div class="cs-item" data-tip="Sales code prefix 7007. Key rep: KobA (12 invitees, 6 completions)."><div class="cs-label">Sales Code</div><div class="cs-val">7007</div></div>
+      <div class="cs-item" data-tip="New users who registered via a referral link under 7007-prefix sales codes."><div class="cs-label">Invitees Referred</div><div class="cs-val">14</div></div>
+      <div class="cs-item" data-tip="Invitees who deposited. 57.1% — highest deposit rate of all 3 regions."><div class="cs-label">Deposited</div><div class="cs-val green">8 (57.1%)</div></div>
+      <div class="cs-item" data-tip="Sum of all FTD amounts. All 6 completing invitees deposited exactly $1,000 each."><div class="cs-label">Total FTD</div><div class="cs-val blue">$7,000</div></div>
+      <div class="cs-item" data-tip="Average first-time deposit from depositors in Thailand."><div class="cs-label">Avg FTD / Depositor</div><div class="cs-val">$875</div></div>
+      <div class="cs-item" data-tip="8 of 31 total completions (25.8%) from only 14 invitees. All from 7007_KobA."><div class="cs-label">Task Completed</div><div class="cs-val">8</div></div>
+      <div class="cs-item" data-tip="Total rewards redeemed. All 6 completing invitees each received $200 (Tier 2)."><div class="cs-label">Rewards Paid</div><div class="cs-val">$1,400</div></div>
+      <div class="cs-item" data-tip="Cost efficiency: $7,000 FTD ÷ $1,400 rewards."><div class="cs-label">FTD-to-Reward</div><div class="cs-val green">5.0x</div></div>
+    </div>
+  </div>
+  <div class="panel country-card">
+    <div class="country-flag">📋</div>
+    <div class="country-name">Other</div>
+    <div class="country-stats">
+      <div class="cs-item" data-tip="Includes prefixes 6001, 7001, 2002, 2005, 7006, 7008, TM, BO."><div class="cs-label">Sales Codes</div><div class="cs-val">Mixed</div></div>
+      <div class="cs-item" data-tip="New users under non-8001/non-7007 sales codes."><div class="cs-label">Invitees Referred</div><div class="cs-val">60</div></div>
+      <div class="cs-item" data-tip="Lowest deposit rate of all 3 regions at 28.3%."><div class="cs-label">Deposited</div><div class="cs-val" style="color: var(--red);">17 (28.3%)</div></div>
+      <div class="cs-item" data-tip="Sum of all FTD amounts from 'Other' region invitees."><div class="cs-label">Total FTD</div><div class="cs-val blue">$10,090</div></div>
+      <div class="cs-item" data-tip="Average first-time deposit from depositors in the Other group."><div class="cs-label">Avg FTD / Depositor</div><div class="cs-val">$594</div></div>
+      <div class="cs-item" data-tip="Only 3 of 17 depositors completed the beginner task."><div class="cs-label">Task Completed</div><div class="cs-val">3</div></div>
+      <div class="cs-item" data-tip="Total rewards redeemed by inviters in the Other group."><div class="cs-label">Rewards Paid</div><div class="cs-val">$450</div></div>
+      <div class="cs-item" data-tip="Cost efficiency: $10,090 FTD ÷ $450 rewards."><div class="cs-label">FTD-to-Reward</div><div class="cs-val green">22.4x</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top: 20px;">
+  <div class="panel-title">Side-by-Side Comparison</div>
+  <div class="chart-container">
+    <canvas id="regionChart"></canvas>
+  </div>
+</div>
+
+<div class="panel" style="margin-top: 20px;">
+  <div class="panel-title">Key Takeaway</div>
+  <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.65;">
+    <strong style="color: var(--dark-blue);">Global/Europe (8001) dominates at 82% of invitees and 85.6% of FTD.</strong>
+    The 340 invitees generated $101,943 at a 40.6% deposit rate. Thailand (7007) is the standout performer with only 14 invitees but 57.1% deposit rate and 8 of 31 task completions (25.8%) — all from 7007_KobA's referrals. The "Other" group (60 invitees) has the lowest deposit rate at 28.3%.
+  </p>
+  <p style="font-size: 11px; color: #CC1042; font-style: italic; line-height: 1.5; margin-top: 10px;">
+    ⚠ Note: Region grouping based on sales code prefix, not actual client country. Data team confirmed sales codes are not strictly assigned by country — figures are approximate. RTC request recommended to add client country column to future exports.
+  </p>
+</div>
+</section>
+
+<!-- 5. SALES TEAM -->
+<section id="team">
+<div class="section-header">
+  <div class="section-num">5</div>
+  <div class="section-title">Sales Team Performance</div>
+</div>
+<div class="panel">
+  <div class="panel-title">Top 15 Sales Codes by Total FTD Generated (click headers to sort)</div>
+  <div class="table-wrap">
+    <table id="teamTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Sales Code <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(1)">Region <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(2)" class="td-right">Invitees <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(3)" class="td-right">Depositors <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(4)" class="td-right">Deposit Rate <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(5)" class="td-right">Total FTD <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(6)" class="td-right">Avg FTD <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(7)" class="td-right">Task Done <span class="sort-icon">↕</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>8001_MarioRomeo</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">46</td><td class="td-right">20</td><td class="td-right">43.5%</td><td class="td-right">$33,692</td><td class="td-right">$1,685</td><td class="td-right">3</td></tr>
+        <tr><td>8001_TrevorHoworth</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">106</td><td class="td-right">40</td><td class="td-right">37.7%</td><td class="td-right">$26,471</td><td class="td-right">$662</td><td class="td-right">6</td></tr>
+        <tr><td>8001_RowlandSlater</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">15</td><td class="td-right">8</td><td class="td-right">53.3%</td><td class="td-right">$10,367</td><td class="td-right">$1,296</td><td class="td-right">2</td></tr>
+        <tr><td>8001_VladymyrYurkevych</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">18</td><td class="td-right">11</td><td class="td-right">61.1%</td><td class="td-right">$6,976</td><td class="td-right">$634</td><td class="td-right">2</td></tr>
+        <tr><td>8001_MarioRomeo_CPA</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">2</td><td class="td-right">2</td><td class="td-right">100.0%</td><td class="td-right">$6,918</td><td class="td-right">$3,459</td><td class="td-right">0</td></tr>
+        <tr><td>7007_KobA</td><td><span class="tag tag-th">TH</span></td><td class="td-right">12</td><td class="td-right">6</td><td class="td-right">50.0%</td><td class="td-right">$6,000</td><td class="td-right">$1,000</td><td class="td-right">6</td></tr>
+        <tr><td>8001_DanielKruger_Leads</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">18</td><td class="td-right">10</td><td class="td-right">55.6%</td><td class="td-right">$4,382</td><td class="td-right">$438</td><td class="td-right">1</td></tr>
+        <tr><td>6001_KathyCheng</td><td><span class="tag tag-ot">OT</span></td><td class="td-right">20</td><td class="td-right">6</td><td class="td-right">30.0%</td><td class="td-right">$3,556</td><td class="td-right">$593</td><td class="td-right">1</td></tr>
+        <tr><td>8001_MillanZipman</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">43</td><td class="td-right">19</td><td class="td-right">44.2%</td><td class="td-right">$3,300</td><td class="td-right">$174</td><td class="td-right">2</td></tr>
+        <tr><td>8001_VioletChen</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">3</td><td class="td-right">2</td><td class="td-right">66.7%</td><td class="td-right">$1,928</td><td class="td-right">$964</td><td class="td-right">1</td></tr>
+        <tr><td>8001_EricPopowski</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">33</td><td class="td-right">7</td><td class="td-right">21.2%</td><td class="td-right">$1,804</td><td class="td-right">$258</td><td class="td-right">2</td></tr>
+        <tr><td>7006_MinhC</td><td><span class="tag tag-ot">OT</span></td><td class="td-right">1</td><td class="td-right">1</td><td class="td-right">100.0%</td><td class="td-right">$1,780</td><td class="td-right">$1,780</td><td class="td-right">0</td></tr>
+        <tr><td>8001_LovroBanfic</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">5</td><td class="td-right">2</td><td class="td-right">40.0%</td><td class="td-right">$1,475</td><td class="td-right">$737</td><td class="td-right">0</td></tr>
+        <tr><td>8001_DanielKruger</td><td><span class="tag tag-ge">GE</span></td><td class="td-right">14</td><td class="td-right">6</td><td class="td-right">42.9%</td><td class="td-right">$1,378</td><td class="td-right">$230</td><td class="td-right">1</td></tr>
+        <tr><td>7001_MichelyNguyen</td><td><span class="tag tag-ot">OT</span></td><td class="td-right">6</td><td class="td-right">4</td><td class="td-right">66.7%</td><td class="td-right">$1,210</td><td class="td-right">$302</td><td class="td-right">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+    <div class="panel-title">Spotlight: Concentration & Patterns</div>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.65;">
+      <strong style="color: var(--dark-blue);">8001_TrevorHoworth</strong> accounts for 106 of 414 invitees (25.6% of the entire dataset) with $26,471 FTD. 5 of his 6 completed invitees deposited exactly $1,088.08 (GURDIAL SINGH, PAHWA SIMRAN, HARJIT SINGH, Gursharn Kaur, Mussawar Hussain) — identical amounts from what appear to be related referrals. <strong style="color: var(--dark-blue);">7007_KobA</strong> shows a different pattern: 6 of 12 invitees completed, all with exactly $1,000 FTD and all redeemed $200 reward — a well-executed referral pattern. <strong style="color: var(--dark-blue);">8001_MarioRomeo</strong> leads in FTD ($33,692) from 46 invitees at $1,685 avg, the highest value per depositor among high-volume reps.
+    </p>
+  </div>
+</div>
+</section>
+
+<!-- 6. TRENDS -->
+<section id="trends">
+<div class="section-header">
+  <div class="section-num">6</div>
+  <div class="section-title">Trends & Patterns</div>
+</div>
+<div class="panel">
+  <div class="panel-title">Monthly Referrals & FTD</div>
+  <div class="chart-container">
+    <canvas id="monthlyChart"></canvas>
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-title">Monthly FTD by Region</div>
+  <div class="chart-container">
+    <canvas id="regionMonthlyChart"></canvas>
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-title">Monthly Deposit Rate</div>
+  <div class="chart-container-sm">
+    <canvas id="depRateChart"></canvas>
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-title">Key Observations</div>
+  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.65;">
+    <strong style="color: var(--dark-blue);">This dataset spans 18 months</strong> — from October 2024 to March 2026, compared to ~6.5 months for MY/ID.
+    <strong style="color: var(--dark-blue);">January 2026 was the peak FTD month</strong> at $24,071 from 31 invitees — driven almost entirely by Global/Europe.
+    <strong style="color: var(--dark-blue);">December 2025 was the peak referral month</strong> at 33 new invitees.
+    <strong style="color: var(--dark-blue);">Deposit rates fluctuate</strong> between 15–62% across the 18 months with no consistent trend.
+    <strong style="color: var(--dark-blue);">Day-of-week pattern:</strong> Wednesday (74) and Friday (67) see the highest referral activity; Saturday is quietest (43).
+  </p>
+</div>
+</section>
+
+<!-- 7. INSIGHTS -->
+<section id="insights"><div class="section-header"><div class="section-num">7</div><div class="section-title">Insights & Recommendations</div></div>
+<div class="insight-grid">
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(10,143,44,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">💰</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);">Strength</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Cost Efficiency: 22.7x Return</div><div style="font-size:26px;font-weight:800;color:var(--green);margin-bottom:6px;">$32.21 <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">cost per depositor</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">$119,033 FTD from $5,250 rewards. Every $1 spent generated $22.67 in deposits. 2.6x more cost-efficient than MY/ID (8.6x).</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--green);">↑ 22.7x FTD return on rewards</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(10,143,44,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">✅</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);">Strength</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Task Completion 6.3x Better Than MY/ID</div><div style="font-size:26px;font-weight:800;color:var(--green);margin-bottom:6px;">19.0% <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">of depositors completed task</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">31 of 163 depositors completed vs 3.0% in MY/ID. Thailand: 8 of 8 depositors completing (100%).</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--green);">↑ 6.3x better than MY/ID</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(223,23,55,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">⚠️</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--red);">Needs Attention</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">106 Depositors Timed Out</div><div style="font-size:26px;font-weight:800;color:var(--red);margin-bottom:6px;">$42,302 <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">FTD from timed-out clients</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">90-day countdown expired before completing 10-lot trading volume. Real clients, not bad referrals.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--red);">↓ Extend countdown or add trading reminders</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(223,23,55,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">🔴</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--red);">Risk Flag</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">TrevorHoworth Concentration</div><div style="font-size:26px;font-weight:800;color:var(--red);margin-bottom:6px;">25.6% <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">of all invitees from one rep</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">106 of 414 invitees under 8001_TrevorHoworth. 5 completions with identical $1,088.08 FTD amounts.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--red);">→ Review for coordinated referral activity</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(10,143,44,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">💡</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);">Key Finding</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Reward Redemption Gap</div><div style="font-size:26px;font-weight:800;color:var(--light-blue);margin-bottom:6px;">19 of 31 <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">haven't redeemed</span></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;flex:1;">Rewards are manual — 19 qualifying invitees leaving money on the table. True cost could be higher.</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;font-weight:600;color:var(--light-blue);">→ Auto-credit or send redemption reminders</div></div>
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(0,179,235,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">📊</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--light-blue);">Action Item</div></div><div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:6px;">Add Country, Volume & Retention Data</div><div style="font-size:12px;color:var(--text-secondary);line-height:1.55;">Submit RTC request to add client country, trading volume, active days, and 30/60/90-day retention to future RAF exports.</div></div>
+
+<!-- Redemption detail -->
+<div style="background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,11,80,0.04);grid-column:span 3;">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:36px;height:36px;border-radius:10px;background:rgba(0,179,235,0.08);display:flex;align-items:center;justify-content:center;"><span style="font-size:16px;">💡</span></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0A8F2C;">Key Finding</div></div>
+<div style="font-size:14px;font-weight:700;color:var(--dark-blue);margin-bottom:4px;">Reward Redemption Detail: 31 Completed Invitees</div>
+<div style="font-size:12px;color:var(--text-secondary);line-height:1.55;margin-bottom:14px;">12 redeemed, 19 have not. Rewards are manual.</div>
+<table style="width:100%;font-size:11px;border-collapse:collapse;"><thead><tr style="border-bottom:2px solid var(--border);text-align:left;"><th style="padding:6px 8px;color:var(--text-secondary);font-weight:600;">Name</th><th style="padding:6px 8px;color:var(--text-secondary);font-weight:600;">Sales Code</th><th style="padding:6px 8px;color:var(--text-secondary);font-weight:600;text-align:right;">FTD</th><th style="padding:6px 8px;color:var(--text-secondary);font-weight:600;text-align:right;">Reward</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Mayuran Sriskantharajah</td><td style="padding:6px 8px;">8001_TrevorHoworth</td><td style="padding:6px 8px;text-align:right;">$9,981.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Federico Bizzarri</td><td style="padding:6px 8px;">8001_MarioRomeo</td><td style="padding:6px 8px;text-align:right;">$6,000.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">bernardo gambaro</td><td style="padding:6px 8px;">8001_MarioRomeo</td><td style="padding:6px 8px;text-align:right;">$5,992.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Matteo Repetti</td><td style="padding:6px 8px;">8001_DanielKruger_Leads</td><td style="padding:6px 8px;text-align:right;">$3,000.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Kelvin Arhin</td><td style="padding:6px 8px;">6001_KathyCheng</td><td style="padding:6px 8px;text-align:right;">$2,176.15</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Joy Tumesa Tragona</td><td style="padding:6px 8px;">8001_VioletChen</td><td style="padding:6px 8px;text-align:right;">$1,813.46</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">ZHI J WANG</td><td style="padding:6px 8px;">6001_WallaceHung</td><td style="padding:6px 8px;text-align:right;">$1,145.72</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">HARJIT SINGH</td><td style="padding:6px 8px;">8001_TrevorHoworth</td><td style="padding:6px 8px;text-align:right;">$1,088.08</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">PAHWA SIMRAN</td><td style="padding:6px 8px;">8001_TrevorHoworth</td><td style="padding:6px 8px;text-align:right;">$1,088.08</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Mussawar Hussain</td><td style="padding:6px 8px;">8001_TrevorHoworth</td><td style="padding:6px 8px;text-align:right;">$1,088.08</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Gursharn Kaur</td><td style="padding:6px 8px;">8001_TrevorHoworth</td><td style="padding:6px 8px;text-align:right;">$1,088.08</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">GURDIAL SINGH</td><td style="padding:6px 8px;">8001_TrevorHoworth</td><td style="padding:6px 8px;text-align:right;">$1,088.08</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Luca Randazzo</td><td style="padding:6px 8px;">8001_VladymyrYurkevych</td><td style="padding:6px 8px;text-align:right;">$1,011.64</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Vera Bondare</td><td style="padding:6px 8px;">7007_KobA</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Martin Trommel</td><td style="padding:6px 8px;">7007_KobA</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Chantal Hinzen</td><td style="padding:6px 8px;">7007_KobA</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Barbara joanna Furgala</td><td style="padding:6px 8px;">7007_KobA</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Anna Andrejuk</td><td style="padding:6px 8px;">7007_KobA</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Aigars Jasjonis</td><td style="padding:6px 8px;">7007_KobA</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Francesco Scuderi</td><td style="padding:6px 8px;">8001_MarioRomeo</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Alessandro Giacalone</td><td style="padding:6px 8px;">8001_VladymyrYurkevych</td><td style="padding:6px 8px;text-align:right;">$1,000.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$200 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">yilmaz Bali</td><td style="padding:6px 8px;">8001_RowlandSlater</td><td style="padding:6px 8px;text-align:right;">$916.58</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">xunhe zhang</td><td style="padding:6px 8px;">8001_RowlandSlater</td><td style="padding:6px 8px;text-align:right;">$725.38</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Patrick Jean Bourgeois</td><td style="padding:6px 8px;">8001_DanielKruger</td><td style="padding:6px 8px;text-align:right;">$725.38</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Saida Shahoud</td><td style="padding:6px 8px;">8001_EricPopowski</td><td style="padding:6px 8px;text-align:right;">$572.86</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Raemon Riethoven</td><td style="padding:6px 8px;">8001_EricPopowski</td><td style="padding:6px 8px;text-align:right;">$572.86</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Sebastian Arkadiusz Sierakowski</td><td style="padding:6px 8px;">2002_PaulaLiu</td><td style="padding:6px 8px;text-align:right;">$500.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$100 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Pinalben Shaileshkumar Gorasiya</td><td style="padding:6px 8px;">8001_MillanZipman</td><td style="padding:6px 8px;text-align:right;">$500.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Katarzyna Klodnicka</td><td style="padding:6px 8px;">7007_SamS</td><td style="padding:6px 8px;text-align:right;">$500.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$100 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border); background:rgba(10,143,44,0.04);"><td style="padding:6px 8px;">Arkadiusz PIOTR Swat</td><td style="padding:6px 8px;">7007_SamS</td><td style="padding:6px 8px;text-align:right;">$500.00</td><td style="padding:6px 8px;text-align:right;color:#0A8F2C;font-weight:600;">$100 ✓</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;">Eniko Molnar</td><td style="padding:6px 8px;">8001_MillanZipman</td><td style="padding:6px 8px;text-align:right;">$500.00</td><td style="padding:6px 8px;text-align:right;color:var(--red);font-weight:600;">Not redeemed</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<!-- 8. MANAGEMENT SUMMARY -->
+<section id="summary"><div class="section-header"><div class="section-num">8</div><div class="section-title">Management Summary</div></div>
+<div class="mgmt"><h3>Refer-a-Friend — Rest of World Executive Summary</h3><div class="mgmt-sub">1 October 2024 — 23 March 2026 · 414 invitees · 163 depositors</div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div>The RoW RAF campaign ran for ~18 months, generating <strong>$119,033 in FTD</strong> from <strong>414 invitees</strong> at <strong>$5,250</strong> reward cost — a <strong>22.7x FTD-to-cost ratio</strong>. This is 2.6x more cost-efficient than MY/ID (8.6x).</div></div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div><strong>Global/Europe (8001) dominates</strong> at 82% of invitees and 85.6% of FTD ($101,943). Thailand (7007) is a standout with 57.1% deposit rate and 8 of 31 total task completions from only 14 invitees.</div></div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div><strong>Task completion is 6.3x better than MY/ID:</strong> 31 of 163 depositors (19.0%) completed vs 3.0% in MY/ID. However, 106 depositors ($42,302 FTD) timed out on the 90-day trading volume deadline.</div></div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div><strong>Reward redemption gap:</strong> 19 of 31 completed invitees haven't redeemed. Rewards are not auto-credited (confirmed by data team).</div></div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div><strong>Concentration risk:</strong> 8001_TrevorHoworth has 106 invitees (25.6% of all data) with 5 identical $1,088.08 FTD amounts among completions.</div></div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div><strong>Data quality is significantly cleaner than MY/ID:</strong> 1 self-referral (vs 15), mild multi-accounts ($763 vs $0 in MY/ID). 17 test accounts removed ($17,650).</div></div>
+<div class="mgmt-item"><div class="mgmt-bullet"></div><div><strong>Next steps:</strong> (1) Review TrevorHoworth pattern; (2) RTC request for country column + trading volume; (3) Trading volume reminders before 90-day expiry.</div></div>
+</div></section>
+
+<!-- 9. RAW DATA -->
+<section id="rawdata" style="padding-bottom: 40px;">
+<div class="section-header">
+  <div class="section-num" style="background: var(--text-secondary);">+</div>
+  <div class="section-title">Raw Data</div>
+</div>
+
+<div class="panel" style="margin-bottom: 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 20px 24px;">
+  <span style="font-size: 13px; font-weight: 600; color: var(--dark-blue);">Source Files (Google Sheets):</span>
+  <a href="https://docs.google.com/spreadsheets/d/1dPEJeosG3_spGCQKmJrrqWzQit2p_N7lGNH8IkjftFk/edit?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--dark-blue); color: #fff; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    Invitee Data
+  </a>
+  <a href="https://docs.google.com/spreadsheets/d/1oJCGwJDVFCCcz038CPGz8LA2bAVA4gg4eGGvZ_6rG6g/edit?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--mid-blue); color: #fff; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    Inviter Data
+  </a>
+</div>
+
+<button class="collapse-btn" onclick="toggleCollapse('inviteeData', this)">
+  <span>Invitee Data (414 records)</span>
+  <span class="arrow">▼</span>
+</button>
+<div class="collapse-content" id="inviteeData">
+  <div class="panel" style="margin-bottom:0;">
+    <input type="text" class="search-input" placeholder="Search invitee data..." oninput="filterTable('inviteeTable', this.value)">
+    <div class="table-wrap" style="max-height: 500px; overflow: auto;">
+      <table id="inviteeTable">
+        <thead><tr>
+          <th>User ID</th><th>Name</th><th>Invitation Date</th><th>Sales Code</th><th>Status</th><th>FTD</th><th>Reward</th>
+        </tr></thead>
+        <tbody id="inviteeBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<button class="collapse-btn" onclick="toggleCollapse('inviterData', this)">
+  <span>Inviter Data (4,295 records)</span>
+  <span class="arrow">▼</span>
+</button>
+<div class="collapse-content" id="inviterData">
+  <div class="panel" style="margin-bottom:0;">
+    <input type="text" class="search-input" placeholder="Search inviter data..." oninput="filterTable('inviterTable', this.value)">
+    <div class="table-wrap" style="max-height: 500px; overflow: auto;">
+      <table id="inviterTable">
+        <thead><tr>
+          <th>User ID</th><th>Name</th><th>Sales Code</th><th>Valid Invitations</th><th>Rewards Received</th><th>Total Redeemed</th>
+        </tr></thead>
+        <tbody id="inviterBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+<footer>TMGM Refer-a-Friend Campaign Report · Rest of World · 1 October 2024 — 23 March 2026</footer>
+<script>
+const inviteeData = [[932112,"Stefano PANICO","8001_VladymyrYurkevych","2026-03-23","Deposit or trading requirements not meet",0.0,0.0],[931220,"Giampaolo Verde","8001_VladymyrYurkevych","2026-03-23","Deposit or trading requirements not meet",0.0,0.0],[931193,"FELICIA MARIANA OLARIU","8001_MarioRomeo","2026-03-22","Deposit or trading requirements not meet",0.0,0.0],[930790,"Petra Butinar","8001_LovroBanfic","2026-03-22","Deposit or trading requirements not meet",1374.86,0.0],[925564,"Francesco Cannova","7001_MichelyNguyen","2026-03-17","Deposit or trading requirements not meet",0.0,0.0],[925385,"Mario Angileri","8001_VladymyrYurkevych","2026-03-17","Deposit or trading requirements not meet",0.0,0.0],[924363,"Christelle Elysee","8001_RowlandSlater","2026-03-16","TA not opened",0.0,0.0],[921865,"ANOUAR D BOUDAATI","8001_MarioRomeo","2026-03-14","Deposit or trading requirements not meet",0.0,0.0],[921772,"CIS MONIQUE P VAN RENSBERGEN","8001_EricPopowski","2026-03-14","Deposit or trading requirements not meet",0.0,0.0],[920384,"Souhail El KAMCH","8001_MarioRomeo","2026-03-13","TA not opened",0.0,0.0],[920329,"Leo Lacroix","8001_MarioRomeo","2026-03-13","Deposit or trading requirements not meet",220.0,0.0],[920030,"EBONY MAKEDA NEWBY","8001_PolysChristoforou","2026-03-12","Deposit or trading requirements not meet",0.0,0.0],[919071,"OWAIS MUHAMMAD","8001_MarioRomeo","2026-03-12","Deposit or trading requirements not meet",1000.0,0.0],[917408,"CLINT H MARSHALL","8001_TrevorHoworth","2026-03-10","Deposit or trading requirements not meet",57.84,0.0],[912995,"Mario Mari","8001_MarioRomeo","2026-03-07","Deposit or trading requirements not meet",200.0,0.0],[912841,"Riccardo Porro","8001_EsterSoriano","2026-03-07","Deposit or trading requirements not meet",550.04,0.0],[912468,"Alessandro Giacalone","8001_VladymyrYurkevych","2026-03-06","Completed",1000.0,200.0],[912342,"Enrico Sorrentino","8001_VladymyrYurkevych","2026-03-06","Deposit or trading requirements not meet",0.0,0.0],[911149,"TATIANA BLANARU","8001_MarioRomeo","2026-03-05","Deposit or trading requirements not meet",200.0,0.0],[910507,"Josef Hrdina","8001_LovroBanfic","2026-03-05","Deposit or trading requirements not meet",100.0,0.0],[909889,"Manuel Crimi","8001_VladymyrYurkevych","2026-03-04","Deposit or trading requirements not meet",50.0,0.0],[909841,"Manuel Crimi","8001_VladymyrYurkevych","2026-03-04","TA not opened",0.0,0.0],[908486,"SMIT KANUBHAI PATEL","8001_PolysChristoforou","2026-03-04","Deposit or trading requirements not meet",0.0,0.0],[905219,"Cesur Ozturk","8001_NickHaring","2026-03-02","Deposit or trading requirements not meet",0.0,0.0],[904536,"Antonio Franco Giampietro","8001_FrancoisFenech_CPA","2026-03-01","Deposit or trading requirements not meet",0.0,0.0],[902416,"TYSAIAH DAMIEN LUMSDEN BRYAN","8001_PolysChristoforou","2026-02-27","Deposit or trading requirements not meet",0.0,0.0],[902326,"Giovanni Vitiello","8001_MarioRomeo","2026-02-27","TA not opened",0.0,0.0],[902299,"HARDEEP SINGH GREWAL","8001_TrevorHoworth","2026-02-27","Deposit or trading requirements not meet",0.0,0.0],[899563,"RICKY QUANG VINH NGUYEN","8001_EricPopowski","2026-02-25","Deposit or trading requirements not meet",0.0,0.0],[898289,"KAMIA RE NIQUE GOURZANG","8001_EricPopowski","2026-02-25","Deposit or trading requirements not meet",0.0,0.0],[898274,"CHAD ANDRE SCOTT","8001_EricPopowski","2026-02-24","TA not opened",0.0,0.0],[896914,"JASON CRAIG WHITE","8001_EricPopowski","2026-02-24","Deposit or trading requirements not meet",0.0,0.0],[896836,"Lamar Green","6001_KathyCheng","2026-02-23","Deposit or trading requirements not meet",362.69,0.0],[895978,"LAWRENCE-NII ASHAI TETTEH","6001_KathyCheng","2026-02-23","Deposit or trading requirements not meet",0.0,0.0],[895886,"Saida Shahoud","8001_EricPopowski","2026-02-22","Completed",572.86,0.0],[894119,"Salvatore Salvatore Pantisano","8001_MarioRomeo","2026-02-20","Deposit or trading requirements not meet",0.0,0.0],[892329,"Destiny Uchenna Okonkwo","6001_KathyCheng","2026-02-17","TA not opened",0.0,0.0],[892312,"Andrea Di toma","8001_MarioRomeo","2026-02-17","Deposit or trading requirements not meet",700.0,0.0],[891311,"Ayodeji Akinduro","8001_TrevorHoworth","2026-02-15","Deposit or trading requirements not meet",0.0,0.0],[890180,"YINSI HUANG","6001_VioletChen","2026-02-13","Deposit or trading requirements not meet",0.0,0.0],[889229,"TABATHA TREW ANDREWS","6001_KathyCheng","2026-02-12","Deposit or trading requirements not meet",0.0,0.0],[889065,"Giacomo Cirillo","8001_MarioRomeo","2026-02-12","Deposit or trading requirements not meet",452.56,0.0],[888241,"Tabatha Andrews","6001_KathyCheng","2026-02-12","TA not opened",0.0,0.0],[887679,"huang yin si","6001_VioletChen","2026-02-11","TA not opened",0.0,0.0],[886649,"Andrea Colicchia","8001_MarioRomeo","2026-02-10","Invalid",0.0,0.0],[886110,"Ali Haider Raza","8001_EricPopowski","2026-02-10","Deposit or trading requirements not meet",0.0,0.0],[883683,"Mark Peprah","6001_KathyCheng","2026-02-07","TA not opened",0.0,0.0],[883601,"Cristiane Colombo","8001_DanielKruger","2026-02-06","Deposit or trading requirements not meet",0.0,0.0],[882597,"ACEY REYES PEREZ","8001_BartBrozek","2026-02-05","Deposit or trading requirements not meet",217.62,0.0],[882509,"CECIL THEODORE STEWART","8001_BartBrozek","2026-02-05","Invalid",0.0,0.0],[880419,"CECIL THEODORE STEWART","8001_TrevorHoworth","2026-02-04","Deposit or trading requirements not meet",0.0,0.0],[876950,"Bakshish Singh","8001_TrevorHoworth","2026-02-01","Deposit or trading requirements not meet",0.0,0.0],[876924,"Ahmad waris Quraishi","8001_EricPopowski","2026-01-31","Deposit or trading requirements not meet",0.0,0.0],[876439,"Ricky Quang Vinh Nguyen","8001_DanielKruger_Leads","2026-01-31","TA not opened",0.0,0.0],[876438,"BO-CHENG MAX LIN","8001_DanielKruger_Leads","2026-01-31","Deposit or trading requirements not meet",362.69,0.0],[876295,"AHMAD W QURAISHI","8001_EricPopowski","2026-01-31","Deposit or trading requirements not meet",0.0,0.0],[876262,"CHRISTIAN JOMARI MARTINEZ MEDRAZO","8001_TrevorHoworth","2026-01-30","Deposit or trading requirements not meet",0.0,0.0],[876172,"Luca Randazzo","8001_VladymyrYurkevych","2026-01-30","Completed",1011.64,200.0],[874687,"David Gaggl","8001_EricPopowski","2026-01-29","Deposit or trading requirements not meet",0.0,0.0],[873447,"Shikha S Yadav","8001_DanielKruger","2026-01-29","TA not opened",0.0,0.0],[869243,"VICTOR HUGO DE ASSIS","8001_MarioRomeo","2026-01-25","Deposit or trading requirements not meet",2992.0,0.0],[868308,"Vincenzo Cantore","8001_EmanueleBraha","2026-01-24","Deposit or trading requirements not meet",97.39,0.0],[867906,"Zala Jurjec","8001_LovroBanfic","2026-01-23","Deposit or trading requirements not meet",0.0,0.0],[867885,"Cory William John Bishop","7001_MichelyNguyen","2026-01-23","TA not opened",0.0,0.0],[867793,"Michele Michele Noeldner","2005_NingningHuang","2026-01-23","TA not opened",0.0,0.0],[866975,"Veronica De Vincentis","8001_MarioRomeo","2026-01-23","Deposit or trading requirements not meet",572.86,0.0],[865875,"Kelvin Arhin","6001_KathyCheng","2026-01-22","Completed",2176.15,0.0],[864458,"Redouan baissa aghmir","8001_EricPopowski","2026-01-20","TA not opened",0.0,0.0],[861360,"Andrea Sasso","8001_VladymyrYurkevych","2026-01-17","Deposit or trading requirements not meet",1000.0,0.0],[860382,"Eva Haloka","8001_MarioRomeo","2026-01-16","Invalid",3000.0,0.0],[859271,"Asmar Tariq","8001_TrevorHoworth","2026-01-15","Deposit or trading requirements not meet",3993.0,0.0],[857930,"Hassan Hussein","6001_KathyCheng","2026-01-14","Deposit or trading requirements not meet",290.15,0.0],[857709,"CRISTIANO PROSERPIO","8001_MarioRomeo","2026-01-14","Deposit or trading requirements not meet",0.0,0.0],[857439,"Yousef Mohamed Zahra","7001_MichelyNguyen","2026-01-14","Deposit or trading requirements not meet",108.81,0.0],[857210,"Munawar Jahan","8001_TrevorHoworth","2026-01-14","Deposit or trading requirements not meet",362.69,0.0],[855605,"Matteo Repetti","8001_DanielKruger_Leads","2026-01-12","Completed",3000.0,0.0],[855042,"Lidia Goldberg","7007_KobA","2026-01-12","TA not opened",0.0,0.0],[853669,"Alice Tonin","8001_MarioRomeo","2026-01-10","Deposit or trading requirements not meet",2992.0,0.0],[852808,"Alessandro Buonfigli","8001_MarioRomeo","2026-01-09","Deposit or trading requirements not meet",1992.0,0.0],[852277,"JING YI WENDY GUO","6002_DorisDong","2026-01-08","Deposit or trading requirements not meet",0.0,0.0],[851618,"Dheeraj Kumar","8001_TrevorHoworth","2026-01-08","TA not opened",0.0,0.0],[851192,"FRANCESCO GIOIA","8001_MarioRomeo","2026-01-07","Deposit or trading requirements not meet",0.0,0.0],[851158,"Fabrizio Lisa","8001_MarioRomeo","2026-01-07","Deposit or trading requirements not meet",120.0,0.0],[845188,"Kenneth Oteng","6001_KathyCheng","2025-12-31","Invalid",0.0,0.0],[845165,"Kenneth Oteng","6001_KathyCheng","2025-12-31","Deposit or trading requirements not meet",0.0,0.0],[844748,"MILANKUMAR HIMMATBHAI KACHHADIYA","7001_JackTran","2025-12-31","Deposit or trading requirements not meet",0.0,0.0],[844402,"Gabriele Chiariello","8001_MarioRomeo","2025-12-30","TA not opened",0.0,0.0],[844147,"shangfeng huang","8001_VladymyrYurkevych","2025-12-30","TA not opened",0.0,0.0],[841594,"Nazih Al Jabeer Abo Fakher","8001_EricPopowski","2025-12-28","Deposit or trading requirements not meet",0.0,0.0],[839385,"GURDIAL SINGH","8001_TrevorHoworth","2025-12-26","Completed",1088.08,0.0],[836012,"Sujan Shrestha","8001_TrevorHoworth","2025-12-22","TA not opened",0.0,0.0],[835680,"Giorgos Koutoulas","8001_PolysChristoforou","2025-12-22","TA not opened",0.0,0.0],[835568,"Dewan Wasiul Islam Wasty","8001_TrevorHoworth","2025-12-22","TA not opened",0.0,0.0],[834646,"Marisa Dazzi","8001_MarioRomeo_CPA","2025-12-21","Deposit or trading requirements not meet",5788.0,0.0],[832791,"DAVID M GIBSON","8001_PolysChristoforou","2025-12-19","Invalid",0.0,0.0],[832470,"Ylenia Muccio","8001_Office_SeanAcosta","2025-12-19","Invalid",572.86,0.0],[831824,"Marco Bosca","8001_PolysChristoforou","2025-12-18","TA not opened",0.0,0.0],[830598,"Kylian Vanroy","8001_MarioRomeo","2025-12-17","TA not opened",0.0,0.0],[828291,"KEVIN KOETEL","8001_LovroBanfic","2025-12-15","Invalid",0.0,0.0],[828285,"ENDRE ISTVAN BENKE","8001_LovroBanfic","2025-12-15","Invalid",0.0,0.0],[828003,"Maxim Roobroeck","8001_EricPopowski","2025-12-15","Invalid",114.57,0.0],[827031,"RICCARDO BORTOLETTO","8001_VladymyrYurkevych","2025-12-14","Invalid",114.57,0.0],[827008,"FEDERICO BORTOLETTO","8001_VladymyrYurkevych","2025-12-14","TA not opened",0.0,0.0],[823119,"CHI WAYNE CHAU","8001_TrevorHoworth","2025-12-10","Invalid",0.0,0.0],[823118,"ISATO BRIAN WADA","8001_DimasPutra","2025-12-10","Invalid",0.0,0.0],[823117,"Isato Brian Wada","8001_DanielKruger_Leads","2025-12-10","TA not opened",0.0,0.0],[823116,"Carlos Pereira","8001_DanielKruger_Leads","2025-12-10","TA not opened",0.0,0.0],[823099,"CHI WAYNE CHAU","8001_TrevorHoworth","2025-12-10","Invalid",0.0,0.0],[822780,"Samuel Oluwaseun BABATUNDE","8001_TrevorHoworth","2025-12-10","Invalid",0.0,0.0],[821401,"ALEXANDER EERO LING","8001_TrevorHoworth","2025-12-09","Invalid",72.54,0.0],[820498,"Jamshad Jam Shula","7001_MichelyNguyen","2025-12-08","Invalid",1000.0,0.0],[818267,"Ambra Orlandini","8001_VladymyrYurkevych","2025-12-04","Invalid",1145.72,0.0],[815820,"MOHAMED ODEI AL BASHA","8001_MillanZipman","2025-12-01","Invalid",50.0,0.0],[815581,"Omar Alsamou","8001_MillanZipman","2025-12-01","Invalid",50.0,0.0],[815481,"HOANG LONG VU","8001_TrevorHoworth","2025-12-01","Invalid",0.0,0.0],[815010,"Tyrell Obose Itototh","8001_MarioRomeo","2025-12-01","Invalid",458.29,0.0],[813850,"Hussin Aldibo Dibo","8001_MillanZipman","2025-11-29","TA not opened",0.0,0.0],[813739,"Duy Duc Ngo","8001_TrevorHoworth","2025-11-28","TA not opened",0.0,0.0],[811509,"Rajwarinder Singh","8001_PolysChristoforou","2025-11-26","Invalid",0.0,0.0],[810691,"Calogero Tiranno","7001_JackTran","2025-11-24","TA not opened",0.0,0.0],[810609,"Georgios Constantinides","8001_EsterSoriano","2025-11-24","Invalid",100.0,0.0],[810307,"Gaelle Coulanges","6001_KathyCheng","2025-11-24","Invalid",0.0,0.0],[808976,"Alexander Zdravko","8001_TrevorHoworth","2025-11-22","Invalid",290.15,0.0],[808811,"Raemon Riethoven","8001_EricPopowski","2025-11-21","Completed",572.86,0.0],[808227,"William Theodore Surya","8001_TrevorHoworth","2025-11-21","Invalid",108.81,0.0],[808189,"Konstantin Klemm","7001_MichelyNguyen","2025-11-20","Invalid",50.44,0.0],[808170,"Marcus Klemm","7001_MichelyNguyen","2025-11-20","Invalid",50.5,0.0],[806364,"NIKOLAJ STORGAARD MORTENSEN","8001_RowlandSlater","2025-11-18","Invalid",0.0,0.0],[806344,"MAURO PAOLO CABRAS","8001_MarioRomeo","2025-11-18","Invalid",0.0,0.0],[805746,"Panos Kottaras","8001_EsterSoriano","2025-11-17","TA not opened",0.0,0.0],[804871,"Jessy Patient","7006_MinhC","2025-11-16","Invalid",1780.0,0.0],[802927,"NHAT MINH NGUYEN","8001_TrevorHoworth","2025-11-13","Invalid",0.0,0.0],[800980,"Kerren Lumer Klabbers","8001_RowlandSlater","2025-11-11","Invalid",0.0,0.0],[800526,"CLOE BART S LATTWIN","8001_EricPopowski","2025-11-11","Invalid",0.0,0.0],[798284,"Hermann Gahoudy","8001_MillanZipman","2025-11-06","TA not opened",0.0,0.0],[797551,"KYANO DE WIIDE","8001_EricPopowski","2025-11-05","Invalid",0.0,0.0],[796641,"11736949 Canada Inc","8001_TrevorHoworth","2025-11-05","Invalid",0.0,0.0],[795673,"Sanod Shrestha","8001_TrevorHoworth","2025-11-03","Invalid",145.08,0.0],[795640,"Chadi Hilal","8001_TrevorHoworth","2025-11-03","TA not opened",0.0,0.0],[791513,"LUNG SANG CHAU","1021_LucyZhang","2025-10-29","Invalid",0.0,0.0],[790225,"Francesco Scuderi","8001_MarioRomeo","2025-10-27","Completed",1000.0,0.0],[787123,"Steven Kaemmerzell","8001_TrevorHoworth","2025-10-23","TA not opened",0.0,0.0],[787111,"Leon Kaemmerzell","8001_TrevorHoworth","2025-10-23","Invalid",362.69,0.0],[787012,"EMMA ELLEN PERTTILAE","8001_DanielKruger","2025-10-22","Invalid",0.0,0.0],[786911,"BO KOLD HANGAARD","8001_RowlandSlater","2025-10-22","Invalid",6193.0,0.0],[785255,"WILLIAM ALEJANDRO RAMIREZ","8001_TrevorHoworth","2025-10-21","Invalid",100.0,0.0],[785168,"ELSA LUISA AFONSO SARAIVA","8001_MillanZipman","2025-10-20","Invalid",0.0,0.0],[784969,"MICHELE MARIA FASONE","8001_VladymyrYurkevych","2025-10-20","Invalid",229.14,0.0],[784248,"Alain Sfouk","8001_MillanZipman","2025-10-20","Invalid",50.64,0.0],[784173,"KOFI JOEL EJALU EJUKU","8001_TrevorHoworth","2025-10-19","Invalid",0.0,0.0],[784140,"Michael Seneca","8001_TrevorHoworth","2025-10-19","Invalid",229.14,0.0],[783597,"Shivoy Shivoy","8001_TrevorHoworth","2025-10-19","TA not opened",0.0,0.0],[783512,"MAJD AL DEN KHALAF","8001_MillanZipman","2025-10-18","Invalid",0.0,0.0],[783051,"Dante Gaetano Lorenzo Di Capua","8001_TrevorHoworth","2025-10-18","Invalid",72.54,0.0],[782740,"Stoyan Ivanov BAKARDZHIEV","8001_TrevorHoworth","2025-10-17","Invalid",0.0,0.0],[782611,"Federico Bizzarri","8001_MarioRomeo","2025-10-17","Completed",6000.0,0.0],[776145,"AIWEN WANG","6001_VioletChen","2025-10-09","Invalid",0.0,0.0],[775603,"Jasvinder Singh","8001_EsterSoriano","2025-10-09","TA not opened",0.0,0.0],[775522,"Alfonso Malvaggio","8001_MarioRomeo","2025-10-08","Invalid",3300.0,0.0],[774731,"EMIR IDRIS AKCAY","8001_EricPopowski","2025-10-07","Invalid",0.0,0.0],[773958,"CHI DUC SY","8001_TrevorHoworth","2025-10-06","Invalid",51.11,0.0],[773386,"GABRIELLA SAROSI","8001_DanielKruger_Leads","2025-10-05","Invalid",0.0,0.0],[773370,"ZHI J WANG","6001_WallaceHung","2025-10-05","Completed",1145.72,0.0],[772723,"Konstantinos Farkatsis","8001_VioletChen","2025-10-03","Invalid",114.57,0.0],[771281,"Nicole alexander ludlow","8001_TrevorHoworth","2025-10-01","Invalid",0.0,0.0],[771119,"FYNN MESAFINT N WEZENBEEK","8001_EricPopowski","2025-09-30","Invalid",100.0,0.0],[769374,"Avanish Dineshsingh Rajput","8001_TrevorHoworth","2025-09-27","TA not opened",0.0,0.0],[769370,"Sille Bastegaard Jesen","8001_RowlandSlater","2025-09-27","Invalid",1500.0,0.0],[768665,"Antonio Marturano","8001_MarioRomeo","2025-09-26","Invalid",0.0,0.0],[768608,"Jones Benjamin Assersar","8001_TrevorHoworth","2025-09-26","TA not opened",0.0,0.0],[768553,"Yahya Cetin","8001_EricPopowski","2025-09-26","TA not opened",0.0,0.0],[767609,"luis silva reis reis neto","8001_TrevorHoworth","2025-09-25","TA not opened",0.0,0.0],[767133,"BIANCA MARIA MARTINELLI","8001_MarioRomeo","2025-09-24","Invalid",0.0,0.0],[766921,"SATNDERPALSNGH ARCHA","8001_MillanZipman","2025-09-24","Invalid",72.54,0.0],[765905,"Christian D auria","8001_MarioRomeo","2025-09-22","Invalid",0.0,0.0],[765868,"mirko lamacchia","8001_MarioRomeo","2025-09-22","Invalid",100.0,0.0],[765852,"mirko lamacchia","8001_MarioRomeo","2025-09-22","TA not opened",0.0,0.0],[765797,"mirko lamacchia","8001_MarioRomeo","2025-09-22","TA not opened",0.0,0.0],[765312,"JOHN DERICK SATURNINO","8001_DanielKruger","2025-09-22","Invalid",0.0,0.0],[764675,"RUBEN QUEENIE P VAN BAKEL","8001_EsterSoriano","2025-09-20","Invalid",206.23,0.0],[760924,"Deepak Gupta","8001_TrevorHoworth","2025-09-15","Invalid",180.0,0.0],[758045,"ANTHONY ELISABETH H DECAT","8001_EricPopowski","2025-09-10","Invalid",0.0,0.0],[758012,"GABRIEL MEIRHAI ZASK","8001_TrevorHoworth","2025-09-10","Invalid",72.54,0.0],[757360,"Keshav Sehgal","8001_TrevorHoworth","2025-09-09","TA not opened",0.0,0.0],[757099,"Asterios Diafas","8001_EsterSoriano","2025-09-09","Invalid",0.0,0.0],[756540,"Tyron Punu","8001_MillanZipman","2025-09-08","TA not opened",0.0,0.0],[752931,"Roberto Vitrani","8001_MarioRomeo","2025-09-03","TA not opened",0.0,0.0],[751410,"Luca Flaim","1003_JerryMa_Inherit","2025-08-31","Invalid",0.0,0.0],[751145,"Ajay Jesa Odedara","8001_TrevorHoworth","2025-08-31","Invalid",0.0,0.0],[751124,"Parneet Kaur","8001_DanielKruger_Leads","2025-08-30","Invalid",0.0,0.0],[749643,"Abiola Moshood Olanipekun","8001_TrevorHoworth","2025-08-28","Invalid",0.0,0.0],[748005,"Serhii Ryzhenkov","6001_CasperChen","2025-08-25","TA not opened",0.0,0.0],[747415,"Antonio Parisi","8001_VladymyrYurkevych","2025-08-24","Invalid",229.14,0.0],[746877,"Mustaf Hassan Abdi","8001_MillanZipman","2025-08-22","Invalid",0.0,0.0],[746568,"Serhii Ryzhenkov","6001_CasperChen","2025-08-22","TA not opened",0.0,0.0],[746324,"Alexius Allen Quarshie","8001_TrevorHoworth","2025-08-21","TA not opened",0.0,0.0],[746158,"Cristian Berno","8001_VladymyrYurkevych","2025-08-21","Invalid",114.57,0.0],[746156,"Stefano Maggio","8001_VladymyrYurkevych","2025-08-21","Invalid",114.57,0.0],[745014,"Cedric B Mbumba","8001_TrevorHoworth","2025-08-19","TA not opened",0.0,0.0],[743769,"Najah Najeh Maaoui","8001_MillanZipman","2025-08-17","TA not opened",0.0,0.0],[742863,"Marcin Wnuk","8001_EricPopowski","2025-08-15","Invalid",0.0,0.0],[741494,"Cristina Daniela Baboia","8001_EsterSoriano","2025-08-12","Invalid",0.0,0.0],[741268,"bernardo gambaro","8001_MarioRomeo","2025-08-12","Completed",5992.0,0.0],[740978,"Mohamad Abou Nasa","8001_TrevorHoworth","2025-08-11","Invalid",400.0,0.0],[740374,"Onur Selyahtin Myumyun","8001_TrevorHoworth","2025-08-10","TA not opened",0.0,0.0],[738235,"Mariangela Trionfo Fineo","8001_MarioRomeo_CPA","2025-08-06","Invalid",1130.0,0.0],[736805,"Roberto Coppola","8001_MarioRomeo","2025-08-03","Invalid",2300.0,0.0],[736799,"Toon Robert L Geukens","8001_EricPopowski","2025-08-03","Invalid",229.14,0.0],[736667,"Oleksander Gennadiovich Ryzhenkov","6001_CasperChen","2025-08-03","TA not opened",0.0,0.0],[735220,"REUBEN JAY HARRY MADLAND","8001_DanielKruger_Leads","2025-07-31","Invalid",50.78,0.0],[733112,"Antonio Martini","8001_MarioRomeo","2025-07-27","Invalid",0.0,0.0],[732635,"Mohamadmalek Khalaf","8001_MillanZipman","2025-07-25","Invalid",278.86,0.0],[732164,"Geetha Reddy Namireddy","8001_TrevorHoworth","2025-07-24","TA not opened",0.0,0.0],[728358,"Matthias Schmidt","6001_CasperChen","2025-07-18","TA not opened",0.0,0.0],[724023,"Dries Vanbeveren","8001_EricPopowski","2025-07-13","Invalid",0.0,0.0],[723419,"Valentinas Narkevicius","6001_CasperChen","2025-07-11","TA not opened",0.0,0.0],[722911,"Fabio DosSantos Aguiar","8001_EricPopowski","2025-07-10","Invalid",0.0,0.0],[722503,"Danny Siegfried Dietl","8001_EricPopowski","2025-07-10","Invalid",0.0,0.0],[722317,"Kevin Weber","8001_EricPopowski","2025-07-09","Invalid",0.0,0.0],[722315,"Enrico Wilde","8001_EricPopowski","2025-07-09","Invalid",114.57,0.0],[722026,"Emanuele Vittino","8001_VladymyrYurkevych","2025-07-09","Invalid",1966.41,0.0],[721656,"Gurwinder Singh","8001_TrevorHoworth","2025-07-09","Invalid",72.54,0.0],[721311,"yilmaz Bali","8001_RowlandSlater","2025-07-08","Completed",916.58,0.0],[718713,"Arsh Deep Singh","8001_TrevorHoworth","2025-07-03","TA not opened",0.0,0.0],[718447,"ARSHDEEP SINGH","8001_TrevorHoworth","2025-07-03","Invalid",72.54,0.0],[716133,"Jemuel Opeyemi Selasi Srodah","8001_DanielKruger","2025-06-29","Invalid",72.54,0.0],[714921,"Marina Pavan","8001_MarioRomeo","2025-06-27","Invalid",0.0,0.0],[713373,"Ferdinand Lartey","8001_DanielKruger","2025-06-25","TA not opened",0.0,0.0],[710848,"RAJINDER KAUR","8001_TrevorHoworth","2025-06-23","Invalid",0.0,0.0],[710004,"kevin dong","6001_VioletChen","2025-06-21","TA not opened",0.0,0.0],[710002,"kevin dong","6001_VioletChen","2025-06-21","TA not opened",0.0,0.0],[709758,"Yolanda Abias","7007_KobA","2025-06-21","TA not opened",0.0,0.0],[709320,"Sebastian Arkadiusz Sierakowski","2002_PaulaLiu","2025-06-20","Completed",500.0,100.0],[707820,"Catrina Leigh","8001_TrevorHoworth","2025-06-18","Invalid",0.0,0.0],[706125,"Jonas Schutz","7007_KobA","2025-06-16","Invalid",0.0,0.0],[706002,"Sabine Annette Baldridge Geb Ulken","7007_KobA","2025-06-16","Invalid",0.0,0.0],[705980,"Jolanta Gozdzik","7007_KobA","2025-06-16","Invalid",0.0,0.0],[705642,"Arnoldas Turauskas","8001_EricPopowski","2025-06-16","Invalid",100.0,0.0],[704917,"Martin Trommel","7007_KobA","2025-06-15","Completed",1000.0,200.0],[704879,"Vera Bondare","7007_KobA","2025-06-15","Completed",1000.0,200.0],[704837,"Aigars Jasjonis","7007_KobA","2025-06-15","Completed",1000.0,200.0],[704616,"Manoj Ghimire","8001_TrevorHoworth","2025-06-15","Invalid",0.0,0.0],[704615,"Bimal Basnet","8001_TrevorHoworth","2025-06-15","Invalid",0.0,0.0],[704485,"Osasenaga Victor","8001_DimasPutra","2025-06-15","TA not opened",0.0,0.0],[704141,"Aleksandra Warunek","7007_KobA","2025-06-14","TA not opened",0.0,0.0],[704138,"Maksym Tkach","6001_CasperChen","2025-06-14","TA not opened",0.0,0.0],[703364,"Chantal Hinzen","7007_KobA","2025-06-13","Completed",1000.0,200.0],[703354,"Anna Andrejuk","7007_KobA","2025-06-13","Completed",1000.0,200.0],[703337,"Barbara joanna Furgala","7007_KobA","2025-06-13","Completed",1000.0,200.0],[702255,"Arkadiusz PIOTR Swat","7007_SamS","2025-06-12","Completed",500.0,100.0],[701340,"Katarzyna Klodnicka","7007_SamS","2025-06-11","Completed",500.0,100.0],[699153,"Nicholas Constandinou","8001_TrevorHoworth","2025-06-08","Invalid",0.0,0.0],[697404,"Pinalben Shaileshkumar Gorasiya","8001_MillanZipman","2025-06-05","Completed",500.0,0.0],[697366,"Andrea Corrarello","8001_MarioRomeo","2025-06-05","TA not opened",0.0,0.0],[692625,"Pratik Shrestha","8001_TrevorHoworth","2025-05-30","Invalid",362.69,0.0],[692497,"Mary Janice Punzalan Padua","8001_MillanZipman_CPA","2025-05-29","Invalid",0.0,0.0],[691214,"Manuela Paola Gobbi","8001_MillanZipman","2025-05-28","TA not opened",0.0,0.0],[690717,"Mohamad Nur Hussein","8001_TrevorHoworth","2025-05-27","TA not opened",0.0,0.0],[685960,"HEIDE GUDRUN CARDENEO","8001_EricPopowski","2025-05-21","Invalid",0.0,0.0],[684725,"Nazarii Tverdyi","8001_TrevorHoworth","2025-05-19","Invalid",100.0,0.0],[682157,"Phillipina Achiaa Kyei","8001_DanielKruger","2025-05-16","TA not opened",0.0,0.0],[679327,"Marvin Obeimen Ehiaguina","6001_KathyCheng","2025-05-13","Invalid",250.0,0.0],[678557,"Ketevigan Koumou NETTEY","TM_ClientsPool","2025-05-12","Invalid",0.0,0.0],[677983,"Christian Dela Luna","8001_DanielKruger_Leads","2025-05-10","Invalid",98.53,0.0],[675011,"Gabriele Ravellia","7008_KathyTang","2025-05-07","TA not opened",0.0,0.0],[674951,"Ugonna Chiedoziem Osuji","8001_TrevorHoworth","2025-05-06","Invalid",0.0,0.0],[673106,"Qamar Islam","8001_TrevorHoworth","2025-05-04","Invalid",369.95,0.0],[673088,"Iram Chaundhry","8001_TrevorHoworth","2025-05-04","TA not opened",0.0,0.0],[672419,"Kenan Faeek Elias","8001_MillanZipman","2025-05-03","Invalid",68.98,0.0],[670757,"Jawid Ainy","8001_DanielKruger","2025-04-30","TA not opened",0.0,0.0],[669191,"Karar Husein Jabir Al shihmane","8001_TrevorHoworth","2025-04-27","Invalid",350.0,0.0],[668378,"Matthias Meissgeier","7001_JackTran","2025-04-25","TA not opened",0.0,0.0],[667714,"Marvin Obeimen Ehiaguina","6001_KathyCheng","2025-04-24","TA not opened",0.0,0.0],[666488,"Wei Zhi Zhao","6001_MicJiang","2025-04-23","Invalid",1000.0,0.0],[666371,"Tom Babic","8001_MillanZipman","2025-04-23","TA not opened",0.0,0.0],[665051,"Hardik Sood","8001_MillanZipman","2025-04-22","Invalid",350.0,0.0],[663766,"Anil Sitaula","8001_TrevorHoworth","2025-04-20","Invalid",0.0,0.0],[661883,"Wazim Shariff","6001_AaronZhu","2025-04-16","Invalid",0.0,0.0],[657866,"Viktoria Bacskai","8001_MillanZipman","2025-04-11","Invalid",500.0,0.0],[657210,"Amjed Saad Kadh Al-Bakri","8001_DanielKruger","2025-04-10","Invalid",145.08,0.0],[655519,"Devontae JAMEEL MANNING Hudson","8001_MillanZipman_CPA","2025-04-08","Invalid",0.0,0.0],[654709,"Nidhi Jay Patel","8001_Office_Amer","2025-04-07","Invalid",363.42,0.0],[654113,"Gervin Yeboah Baah","8001_DanielKruger_Leads","2025-04-06","Invalid",72.54,0.0],[652793,"Miglena Panayotova Yancheva","8001_DanielKruger_Leads","2025-04-03","TA not opened",0.0,0.0],[652533,"Sadaf Malik","8001_DanielKruger_Leads","2025-04-03","Invalid",145.08,0.0],[652231,"Tihomir Simeonov","8001_DanielKruger_Leads","2025-04-02","TA not opened",0.0,0.0],[652224,"Plamen Stanimirov Stanev","8001_DanielKruger_Leads","2025-04-02","TA not opened",0.0,0.0],[651756,"PAHWA SIMRAN","8001_TrevorHoworth","2025-04-02","Completed",1088.08,0.0],[650808,"Eniko Molnar","8001_MillanZipman","2025-03-31","Completed",500.0,0.0],[648923,"Patrick Jean Bourgeois","8001_DanielKruger","2025-03-28","Completed",725.38,0.0],[648206,"Paras Batukbhai Patoliya","7001_JackTran","2025-03-26","Invalid",72.54,0.0],[647707,"Wael Ibrahim","8001_TrevorHoworth","2025-03-25","TA not opened",0.0,0.0],[647644,"Jurij Strekelj","TM_ClientsPool","2025-03-25","TA not opened",0.0,0.0],[647273,"Joy Tumesa Tragona","8001_VioletChen","2025-03-25","Completed",1813.46,200.0],[647021,"Narges Abbasi","8001_TrevorHoworth","2025-03-24","Invalid",0.0,0.0],[646243,"Richmond ADU AMOAH","8001_DanielKruger","2025-03-23","Invalid",290.15,0.0],[645929,"Melany Winslow Hansen","6001_KathyCheng","2025-03-22","Invalid",0.0,0.0],[642381,"Sukhpal Kaur","8001_DanielKruger_Leads","2025-03-15","Invalid",72.54,0.0],[642246,"Fiona Breton","8001_RowlandSlater","2025-03-14","Invalid",200.0,0.0],[641894,"Szabo Krisztina","8001_MillanZipman","2025-03-14","TA not opened",0.0,0.0],[641222,"Eleonor Quinn","8001_VioletChen","2025-03-12","Invalid",0.0,0.0],[636707,"Tawfiq Nikzad","8001_MillanZipman","2025-03-03","Invalid",100.0,0.0],[636187,"Manmeet Beri","8001_TrevorHoworth","2025-03-02","Invalid",725.38,0.0],[635496,"MANU KANCHAN","8001_TrevorHoworth","2025-02-28","TA not opened",0.0,0.0],[635124,"Mohamed Abdou Alali","8001_MillanZipman","2025-02-28","Invalid",0.0,0.0],[635062,"xunhe zhang","8001_RowlandSlater","2025-02-28","Completed",725.38,0.0],[634981,"Odunayo Adekunle Ibitokun","8001_RowlandSlater","2025-02-27","Invalid",0.0,0.0],[634675,"Nawaf Ahmed","8001_MillanZipman","2025-02-27","TA not opened",0.0,0.0],[634472,"isa Mohammad ismail","8001_TrevorHoworth","2025-02-26","Invalid",0.0,0.0],[632794,"Shreechandra Thapa Magar","8001_DanielKruger","2025-02-23","TA not opened",0.0,0.0],[632391,"Neculai Cristian Cosos","8001_MarioRomeo","2025-02-21","Invalid",0.0,0.0],[631556,"Alberto Francesco La greca","8001_MarioRomeo","2025-02-19","Invalid",0.0,0.0],[631539,"Giovanni gabriel Cangelosi","8001_MarioRomeo","2025-02-19","Invalid",100.0,0.0],[631538,"Pietro coccia","8001_MarioRomeo","2025-02-19","Invalid",0.0,0.0],[630403,"Abdelrhman Amr Mohamed","8001_MillanZipman","2025-02-17","TA not opened",0.0,0.0],[630258,"Kanjana Supasirirach","8001_MillanZipman","2025-02-17","TA not opened",0.0,0.0],[629046,"Hirenbhai Jayantilal Patoliya","7001_JackTran","2025-02-14","Invalid",725.38,0.0],[626260,"Mansi Dipeshkumar Adatiya","8001_VioletChen_CPA","2025-02-07","Invalid",181.35,0.0],[625799,"Smit Nareshbhai Sisodiya","8001_TrevorHoworth","2025-02-07","Invalid",0.0,0.0],[625402,"Drew Ragiste","BO_Closed_CPA","2025-02-06","Invalid",100.0,0.0],[625386,"HARJIT SINGH","8001_TrevorHoworth","2025-02-05","Completed",1088.08,0.0],[625361,"Shane Steven Cole","8001_TrevorHoworth","2025-02-05","Invalid",0.0,0.0],[625185,"Onyeka Kingsley Emecheta","6001_KathyCheng","2025-02-05","TA not opened",0.0,0.0],[625181,"Onyek Kingsley Emecheta","6001_KathyCheng","2025-02-05","TA not opened",0.0,0.0],[624772,"Chibueze Christian Okonkwo","6001_KathyCheng","2025-02-04","Invalid",362.69,0.0],[624646,"Jaehui Kim","8001_TrevorHoworth","2025-02-04","Invalid",0.0,0.0],[624360,"Gursharn Kaur","8001_TrevorHoworth","2025-02-03","Completed",1088.08,0.0],[624244,"Mais Doun","8001_MillanZipman","2025-02-02","Invalid",72.54,0.0],[623463,"Markcus Jean Loescher","8001_MillanZipman_CPA","2025-01-28","Invalid",100.0,0.0],[623414,"CHRISTOPHER RICCI","8001_TrevorHoworth","2025-01-28","Invalid",0.0,0.0],[623370,"Semsem Aziz","8001_MillanZipman","2025-01-28","Invalid",114.57,0.0],[623242,"SHAMBHU RAJ SINGH THAKURI","8001_TrevorHoworth","2025-01-27","Invalid",0.0,0.0],[622829,"Majde Oufan","8001_TrevorHoworth","2025-01-26","Invalid",72.54,0.0],[622824,"Etienne Boivin Roy","8001_TrevorHoworth","2025-01-26","Invalid",72.54,0.0],[622678,"Vinay Kambhampati","8001_TrevorHoworth","2025-01-25","Invalid",72.54,0.0],[622673,"Adeel Shoukat Muhammad","6001_KathyCheng","2025-01-25","Invalid",0.0,0.0],[622643,"Haneen Msyaty","8001_EricPopowski","2025-01-24","TA not opened",0.0,0.0],[622634,"Mirza Nabeel Baig","6001_KathyCheng","2025-01-24","Invalid",114.57,0.0],[621121,"Het Pushpakkumar Patel","8001_TrevorHoworth","2025-01-20","Invalid",0.0,0.0],[621002,"Dylan James Byrne","8001_MarioRomeo","2025-01-20","TA not opened",0.0,0.0],[620798,"Kinglsey Kofi Tibu Attafuah","8001_TrevorHoworth","2025-01-18","TA not opened",0.0,0.0],[620788,"Gurleen Kaur","8001_TrevorHoworth","2025-01-18","Invalid",72.54,0.0],[620725,"Sukhjit singh Multani","8001_TrevorHoworth","2025-01-18","Invalid",0.0,0.0],[619419,"Kiwi Claudette Qing Bennett","8001_TrevorHoworth","2025-01-14","Invalid",0.0,0.0],[619418,"Kiwi Bennett","8001_TrevorHoworth","2025-01-14","Invalid",0.0,0.0],[619318,"Muhammad Shahzad shahzad","8001_TrevorHoworth","2025-01-14","TA not opened",0.0,0.0],[619141,"Ahmad Waleed A Al Ethawy","8001_EricPopowski","2025-01-14","Invalid",0.0,0.0],[619115,"Siwan Omar","8001_EricPopowski","2025-01-13","Invalid",0.0,0.0],[618675,"Davide Broglio","8001_MillanZipman","2025-01-12","Invalid",100.0,0.0],[618421,"Ajay Jesa Odedara","8001_Office_Amer","2025-01-11","TA not opened",0.0,0.0],[617876,"Mayuran Sriskantharajah","8001_TrevorHoworth","2025-01-09","Completed",9981.0,0.0],[617772,"Megan Annie Swift","8001_MillanZipman","2025-01-09","Invalid",0.0,0.0],[617473,"Harry Richard Cole","8001_MillanZipman","2025-01-08","Invalid",0.0,0.0],[617443,"Parladh Dhakal","8001_MillanZipman","2025-01-08","Invalid",0.0,0.0],[617110,"Arooran sriskantharajah","8001_TrevorHoworth","2025-01-07","Invalid",0.0,0.0],[616957,"Georgios Konomou","6001_DavidPeng","2025-01-07","Invalid",0.0,0.0],[616069,"Matteo Massimiliano Marchisio","8001_MillanZipman","2025-01-04","Invalid",114.57,0.0],[615818,"Fintan Michael Pye","8001_MillanZipman","2025-01-03","Invalid",0.0,0.0],[615418,"Sipos Andrea","8001_TrevorHoworth","2025-01-02","Invalid",149.0,0.0],[614454,"Chijioke Josiah Chukwu","8001_DimasPutra","2024-12-30","Invalid",0.0,0.0],[614116,"MAN RAI","8001_TrevorHoworth","2024-12-30","TA not opened",0.0,0.0],[614031,"Sobia Ikram","8001_TrevorHoworth","2024-12-29","Invalid",217.62,0.0],[613808,"Mindaugas Rusys","6001_KathyCheng","2024-12-28","TA not opened",0.0,0.0],[613165,"Alberto Sineo","8001_MillanZipman","2024-12-26","Invalid",0.0,0.0],[613005,"Kiran Kishor Patil","7001_JackTran","2024-12-26","TA not opened",0.0,0.0],[612838,"Krisztina Katalin Szabo","8001_MillanZipman","2024-12-26","Invalid",100.0,0.0],[612779,"Haren Siga","8001_TrevorHoworth","2024-12-25","TA not opened",0.0,0.0],[612756,"HAOTIAN RONG","8001_PolysChristoforou","2024-12-25","Invalid",0.0,0.0],[612582,"Sacha Perez","8001_TrevorHoworth","2024-12-24","Invalid",700.0,0.0],[610710,"Lucas Johannes Josephus Maria Jansen","8001_DanielKruger_Jordy","2024-12-19","TA not opened",0.0,0.0],[610661,"Parminder Kaur Gill","8001_TrevorHoworth","2024-12-19","TA not opened",0.0,0.0],[608767,"Adam Neef","8001_RowlandSlater","2024-12-15","Invalid",600.0,0.0],[607794,"KANE NDEYE AWA","6001_KelvinLi","2024-12-13","Invalid",0.0,0.0],[605390,"DEVAN Harikumar sasikala","8001_MillanZipman","2024-12-07","Invalid",0.0,0.0],[605232,"Peter Karanopoulos","8001_TrevorHoworth","2024-12-07","Invalid",290.15,0.0],[605160,"Jatinder Singh Dhiman","8001_MillanZipman","2024-12-06","Invalid",72.54,0.0],[604342,"Harsh Kanchan","8001_Office_Amer","2024-12-04","Invalid",0.0,0.0],[603463,"Amarbir Singh Gill","8001_TrevorHoworth","2024-12-03","Invalid",0.0,0.0],[602471,"Shaileshkumar Shambhubhai gorasiya","8001_MillanZipman","2024-11-29","Invalid",0.0,0.0],[601613,"Amicio Pina Castro","8001_MarioRomeo","2024-11-27","TA not opened",0.0,0.0],[600722,"Kassem Axton Choufi","8001_VioletChen_CPA","2024-11-26","Invalid",362.69,0.0],[600184,"Richard Benjamin","7001_JackTran","2024-11-24","Invalid",0.0,0.0],[599807,"Kieran James Boardman","8001_TrevorHoworth","2024-11-23","Invalid",0.0,0.0],[599767,"Julian Soares goncalves","8001_TrevorHoworth","2024-11-23","Invalid",343.72,0.0],[599618,"Daniela Simmons Soares Concalves","8001_EricPopowski","2024-11-23","Invalid",0.0,0.0],[599178,"Royce Orban Aloneissi","8001_VioletChen_CPA","2024-11-22","Invalid",0.0,0.0],[599176,"Kassem Axton Choufi","8001_VioletChen_CPA","2024-11-22","TA not opened",0.0,0.0],[598899,"Nikky Rai","8001_MillanZipman_CPA","2024-11-21","Invalid",500.0,0.0],[598133,"Joseph Robert Hill","8001_RowlandSlater","2024-11-19","Invalid",132.3,0.0],[596723,"Mohit Bikram Pandey","8001_DanielKruger_Leads","2024-11-15","Invalid",145.08,0.0],[596445,"Utsav Pokhrel","8001_DanielKruger_Leads","2024-11-15","Invalid",145.08,0.0],[595388,"Zoltan Szanto","8001_TrevorHoworth","2024-11-13","Invalid",72.54,0.0],[594744,"Lawrence L Dorsey","8001_TrevorHoworth","2024-11-12","Invalid",0.0,0.0],[594233,"Jacqueline Demontague","8001_TrevorHoworth","2024-11-11","Invalid",0.0,0.0],[594228,"Jacqueline De Montague","8001_TrevorHoworth","2024-11-11","Invalid",0.0,0.0],[593875,"Bibek Paudel Chhetri","8001_DanielKruger_Leads","2024-11-10","Invalid",290.15,0.0],[592646,"Parth Arvindbhai Patel","8001_RowlandSlater","2024-11-07","Invalid",100.0,0.0],[591628,"Mussawar Hussain","8001_TrevorHoworth","2024-11-04","Completed",1088.08,0.0],[590983,"UMER HABIB GOHAR","8001_TrevorHoworth","2024-11-03","Invalid",362.69,0.0],[590592,"Lars Filskov","8001_RowlandSlater","2024-11-01","Invalid",0.0,0.0],[590410,"Yiwen Feng","8001_DanielKruger","2024-11-01","Invalid",72.54,0.0],[590391,"Rebecca Louise Howarth","8001_MillanZipman","2024-10-31","Invalid",0.0,0.0],[589314,"Khushpreet Singh Batth","8001_MillanZipman","2024-10-29","Invalid",72.54,0.0],[588889,"Ashly Jimena Morales Villalta","8001_MillanZipman","2024-10-28","Invalid",0.0,0.0],[588660,"Tveo Traiding AS","8001_RowlandSlater","2024-10-28","Invalid",0.0,0.0],[586728,"Muhammad Imran Sohail","8001_DanielKruger_Jordy","2024-10-23","Invalid",0.0,0.0],[585834,"Matty Thomas Stewart Pickett","8001_MillanZipman","2024-10-21","Invalid",132.3,0.0],[583119,"Jacinto Enrique Garces Lopez","8001_MarioRomeo","2024-10-15","Invalid",0.0,0.0],[580030,"Ravia Rais","8001_TrevorHoworth","2024-10-09","TA not opened",0.0,0.0],[579496,"Prasanna Adhikari","8001_DanielKruger","2024-10-08","Invalid",72.54,0.0],[578570,"Eleftheria Malioga","8001_RowlandSlater","2024-10-07","TA not opened",0.0,0.0],[577600,"Xiangwen Luo","6001_CarrieHe","2024-10-05","Invalid",0.0,0.0],[576771,"Muneera Wajid","8001_TrevorHoworth","2024-10-03","Invalid",72.54,0.0],[576642,"Ewere Ogbebulu","8001_MillanZipman","2024-10-02","TA not opened",0.0,0.0]];
+const inviterData = [[932020,"Dimitrios Charalampous","8001_DimasPutra",0,0,"0.00"],[931961,"FAIZAL DARMAWAN","7009_HendriC_Leads",0,0,"0.00"],[931843,"KRISWANDI ARIS SUSANTO","7009_CoryF",0,0,"0.00"],[931590,"HERYAWATI HERYAWATI","7009_HendriC_Leads",0,0,"0.00"],[931203,"Nenad Klaic","8001_LovroBanfic",0,0,"0.00"],[930967,"MARIYAM MARIYAM","7009_CoryF",0,0,"0.00"],[930902,"SYUKRIASHARY SYUKRIASHARY","7001_AndySukiswan",0,0,"0.00"],[930697,"ARBIAN AUGTRY FIRDAUS","7001_AndySukiswan",0,0,"0.00"],[930487,"Riddhan Riddhan","7009_CoryF",0,0,"0.00"],[930310,"Syahrir Sultan","7009_CoryF",0,0,"0.00"],[930285,"Okta Pratama","7006_StevenD",0,0,"0.00"],[930260,"AGIL NUR FAIZI","7009_HendriC_Leads",0,0,"0.00"],[930017,"JUNINDA VISARIA BANGUN","7009_LeoP",0,0,"0.00"],[929632,"XUAN TING KOO","2002_WendyChu",0,0,"0.00"],[929147,"ZAM ZAM MUBAROK","7001_AdrielSulaeman",0,0,"0.00"],[929080,"Vincenzo Ferraro","8001_VladymyrYurkevych",0,0,"0.00"],[928959,"CHAN MUN CHIN","2005_LorraineChiang",0,0,"0.00"],[928958,"PARIS GAOS MAULANA","7008_KatrinaLi_Leads",0,0,"0.00"],[928956,"MUHAMMAD RIZQY ANANTA","7009_LeoP",0,0,"0.00"],[928615,"Zi Huan Ho","7006_StevenD",0,0,"0.00"],[928562,"UAN RIVALDO MANIK","7009_LeoP",0,0,"0.00"],[928550,"TIN YU HIN OSCAR","7008_KatrinaLi_Leads",0,0,"0.00"],[928417,"Wai Kei Sai","6006_LeslieZhu",0,0,"0.00"],[928360,"Asep Supriatna","7009_HendriC_Leads",0,0,"0.00"],[928207,"diego piludu","8001_VladymyrYurkevych",0,0,"0.00"],[928096,"GIROLAMO PROIETTI","8001_MarioRomeo",0,0,"0.00"],[928084,"BOON THEAM LIM","7001_AfiqJohan",0,0,"0.00"],[927862,"Gaetano Coppeta","8001_MarioRomeo",0,0,"0.00"],[927406,"VIKRAM SYAMSUL B","7009_LeoP",0,0,"0.00"],[926979,"Kawser Chan","8001_MarioRomeo",0,0,"0.00"],[926948,"Giovanni Viola","2002_RogerWu",0,0,"0.00"],[926898,"Gabriele Haka","8001_DanielKruger_Leads",0,0,"0.00"],[926850,"Antonio pennacchio","8001_DanielKruger_Leads",0,0,"0.00"],[926570,"ANG ZI YAO KENNETH","2002_YianWang",0,0,"0.00"],[926267,"Marius Enache","6001_VioletChen",0,0,"0.00"],[926266,"REYHAN DEVARA SAMUDRA","7009_ChristyH",0,0,"0.00"],[926195,"REYHAN DEVARA SAMUDRA","7009_ChristyH",0,0,"0.00"],[925840,"XUAN TING KOO","2002_YianWang",0,0,"0.00"],[925666,"Budiarto Wijaya","7009_HendriC",0,0,"0.00"],[925660,"FU FA LOW","1028_MattLiu",0,0,"0.00"],[925638,"LORENTIUS PRINCE TABI","6001_LeonZhang",0,0,"0.00"],[925625,"CHIAM SHIUN HAO COLIN","6001_AriaWang",0,0,"0.00"],[925616,"Denny Irawan","7009_LeoP",0,0,"0.00"],[925513,"Pirman Pirman","1028_JackWang",0,0,"0.00"],[925422,"Riccardo Baldi","8001_VladymyrYurkevych",0,0,"0.00"],[925279,"MICHAEL BOBY CRISTIAN","7009_LeoP",0,0,"0.00"],[925221,"AHMAD FAIZ BIN ABDUL JAMIL","2005_RoyLin_Leads",0,0,"0.00"],[924702,"KAT WOEI KOH","7001_StevenTan",0,0,"0.00"],[924518,"MUNAWAR MUNAWAR","7009_HendriC",0,0,"0.00"],[924352,"NISRINA NISRINA","7008_KathyTang",0,0,"0.00"],[924307,"Vladislav Iazadji","8001_MillanZipman",0,0,"0.00"],[924256,"ADITYA PUTRA RAHMAT F","7009_LeoP",0,0,"0.00"],[924226,"Ramadhan Saputra","7009_LeoP",0,0,"0.00"],[924223,"RYAN SATIMAN BIN SAIDAM","2002_JasperLin",0,0,"0.00"],[924222,"M ABDURROSYID","7001_AndySukiswan",0,0,"0.00"],[924060,"CHONG HOOI LEE","7008_FelixLai",0,0,"0.00"],[924019,"ARRYA FAYIZ PRANOTO","7009_LeoP",0,0,"0.00"],[923989,"RADITYA KUNANG SAPUTRA","7009_LeoP",0,0,"0.00"],[923962,"Nicholas Barna","8001_MarioRomeo",0,0,"0.00"],[923838,"Nadiyah Khairunnisa","7009_ChristyH",0,0,"0.00"],[923779,"Zen Muchlis","7009_LeoP",0,0,"0.00"],[923556,"SULTHAAN TSABIT ATHALLAH","6001_AaronZhu",0,0,"0.00"],[923467,"LOW JASONGOH","2005_LeoWang",0,0,"0.00"],[923453,"FARIEZ THIO MALIKI","7009_LeoP",0,0,"0.00"],[922889,"YONG HUI LAU","2002_MaxYen",0,0,"0.00"],[922796,"RAFFAELE CLAUDIO CORALLO","7001_MichelyNguyen",0,0,"0.00"],[922583,"YEW KHIAN SIE","2003_JoannaYang_Leads",0,0,"0.00"],[922528,"JUINN HOE NG","2005_RoyLin_Leads",0,0,"0.00"],[922410,"APLES ARI WIBOWO","7009_LeoP",0,0,"0.00"],[922391,"Andrean Tandiono","2002_JasperLin_Abbie",0,0,"0.00"],[922379,"KHAIRUNIZAM BIN MOHD NORDIN","2002_JasperLin",0,0,"0.00"],[922259,"ZHI YO NG","2002_SallyChan",0,0,"0.00"],[922183,"APRILIANDI APRILIANDI","7001_AdrielSulaeman",0,0,"0.00"],[922172,"KOK CHUN TEY","2002_MaxYen",0,0,"0.00"],[922171,"CHEE KIN TAN","2002_MaxYen",0,0,"0.00"],[922163,"Didit Hermawan","7001_AdrielSulaeman",0,0,"0.00"],[922147,"Zainal Muttaqin","7008_KathyTang",0,0,"0.00"],[922146,"XIN YU TAN","2003_JoannaYang_Leads",0,0,"0.00"],[922128,"IVAN SUSELO","7001_AdrielSulaeman",0,0,"0.00"],[922121,"CHUN WANG LIM","TM_LeadsPool",0,0,"0.00"],[922059,"JING WAI YAU","7008_JazzYap",0,0,"0.00"],[922006,"Dendi Karsona","7008_FelixLai",0,0,"0.00"],[921870,"Tantanakorn Intodsapech","7001_MaiTinwannasirikul",0,0,"0.00"],[921770,"Abdul Mubin Ghiasey","8001_EricPopowski",0,0,"0.00"],[921676,"PEARLY HOI PEARLY HOOI","7008_FelixLai",0,0,"0.00"],[921300,"WAHYUARDIANSYAH WAHYUARDIANSYAH","7009_LeoP",0,0,"0.00"],[921264,"MAMAN MAMAN","7001_AdrielSulaeman",0,0,"0.00"],[921215,"TAUFIQ NURHIDAYAT","7009_LeoP",0,0,"0.00"],[921187,"WAHYU NURJAMAN","7001_AdrielSulaeman",0,0,"0.00"],[921143,"Riki Muhamad","7009_LeoP",0,0,"0.00"],[921128,"Kayden Buhagiar","8001_EsterSoriano",0,0,"0.00"],[921115,"MARIUSZ MACIEJ DROZDOWSKI","8001_DimasPutra",0,0,"0.00"],[921044,"SEPTA MARGA SATRIA","7009_HendriC",0,0,"0.00"],[921017,"MAYAHDI ANDRO ONGSAPUTRA","2003_LilyOng_SPPT",0,0,"0.00"],[920878,"Solihin Akbar","7009_CoryF",0,0,"0.00"],[920869,"Maruba Napitupulu","7009_ChristyH",0,0,"0.00"],[920789,"Muchamad Fatoni","7009_LeoP",0,0,"0.00"],[920778,"YIK YENG SOO","2005_TommyChen",0,0,"0.00"],[920665,"ANGGA ANGGA","7009_LeoP",0,0,"0.00"],[920608,"Muhammad Ferdian Wahyu Nur Pratama","7001_AndySukiswan",0,0,"0.00"],[920464,"Adi Lutfi","7008_JazzYap",0,0,"0.00"],[920122,"Nadi Purdana","7009_HendriC",0,0,"0.00"],[920034,"Ogi Prasetyo","7009_HendriC",0,0,"0.00"],[919690,"MUHAMMAD RIDWAN YUSRON","7009_HendriC",0,0,"0.00"],[919615,"ROHMAT METANA PRAKOSO","7009_CoryF",0,0,"0.00"],[919071,"OWAIS MUHAMMAD","8001_MarioRomeo",0,0,"0.00"],[918787,"Riyan Yusianto","7009_ChristyH",0,0,"0.00"],[918782,"JUNAIDI JUNAIDI","7001_RivaMardiana",0,0,"0.00"],[918728,"STEFANO CORNIANI","8001_VladymyrYurkevych",0,0,"0.00"],[918433,"SANI HADI DINATA","7009_LeoP",0,0,"0.00"],[918164,"PRASETIADI TOEKIMIN","7009_JerryR",0,0,"0.00"],[918122,"Handoko Joyo","7009_CoryF",0,0,"0.00"],[918103,"KAI ZHER KHOO","7001_StevenTan",0,0,"0.00"],[917750,"TEE KEONG TAN","2002_SalenaTseng",0,0,"0.00"],[917690,"SHONI ARI WIBOWO","7009_CoryF",0,0,"0.00"],[917533,"ADE ANANG","7009_CoryF",0,0,"0.00"],[917459,"PIOTR KRZYSZTOF KRECICHWOST","8001_PolysChristoforou",0,0,"0.00"],[917399,"Muhammad Anshor","7008_JazzYap",0,0,"0.00"],[917293,"KE JING CHEN","6001_MerrickDu",0,0,"0.00"],[917237,"Muhammad Rayhan","7009_CoryF",0,0,"0.00"],[917199,"Umberto Barvero","8001_VladymyrYurkevych",0,0,"0.00"],[916944,"Tatik Handayani","7009_ChristyH",0,0,"0.00"],[916791,"M FAIRUZ ZAHRAN AR ROSID","7001_AdrielSulaeman",0,0,"0.00"],[916733,"MULYADI MULYADI","7009_ChristyH",0,0,"0.00"],[916728,"KHAI SHUAN WONG","7001_StevenTan",0,0,"0.00"],[916462,"Zhee Hean Chin","7008_FelixLai",0,0,"0.00"],[916321,"MUHAMMAD SULTON FAHRUDI","7009_LeoP",0,0,"0.00"],[915967,"NELSON MICHAEL SMIT","8001_NickHaring",0,0,"0.00"],[915858,"Michael Heinrich Beer","8001_TrevorHoworth",0,0,"0.00"],[915837,"TUAN YONG KER","2005_KreedTseng",0,0,"0.00"],[915735,"DING XIANG CHEN","7001_StevenTan",0,0,"0.00"],[915650,"MUHAMMAD NORSYA ERLANGGA","7009_CoryF",0,0,"0.00"],[915449,"OLIVER BASTIAN STEIN","8001_DanielKruger_Leads",0,0,"0.00"],[914687,"Werner Eky Tanias","7009_HendriC",0,0,"0.00"],[914651,"I MADE EKA WAHYUDI SAPUTRA","7009_LeoP",0,0,"0.00"],[914496,"ELSA ULMAFIRO","7001_AdrielSulaeman",0,0,"0.00"],[914492,"Alex Sugiarto","7009_ChristyH",0,0,"0.00"],[914410,"ASRIZAL NUR RAHMAN","7009_ChristyH",0,0,"0.00"],[914408,"KAH HAO WONG","6001_StevenZheng",0,0,"0.00"],[914297,"PIERIC OLIVIER GERARD FOSSE","8001_FrancoisFenech_Leads",0,0,"0.00"],[914234,"MUHAMAD ZAMRONI","7008_ZooTeoh",0,0,"0.00"],[914002,"ISMAIL ISMAIL","7009_HendriC",0,0,"0.00"],[913912,"WILLY FERNANDO","7009_HendriC",0,0,"0.00"],[913667,"Falentinus Andi","7009_ChristyH",0,0,"0.00"],[913211,"DAMRAS PHONSA-ARD","7007_CopyS",0,0,"0.00"],[913044,"Siao cui Yee","6001_JustinLiang_Ricki",0,0,"0.00"],[913007,"JIA JIA LIM","2002_KittyWu",0,0,"0.00"],[912934,"POH LEONG LEE","6001_AriaWang",0,0,"0.00"],[912841,"Riccardo Porro","8001_EsterSoriano",0,0,"0.00"],[912738,"YEN FOON chen","6001_AriaWang",0,0,"0.00"],[912468,"Alessandro Giacalone","8001_VladymyrYurkevych",0,0,"0.00"],[911254,"Xiaocong Shi","8001_EricPopowski",0,0,"0.00"],[911239,"ROHMAT ROHMAT","7008_FelixLai",0,0,"0.00"],[911101,"Mudiman Mudiman","7009_LeoP",0,0,"0.00"],[910987,"Angelo Annunziata","8001_MarioRomeo",0,0,"0.00"],[910730,"Chetsarit Trison","7001_JamiePhetsamone",0,0,"0.00"],[910570,"krittaboon passornsiri","7007_TumM",0,0,"0.00"],[910329,"DEDI NUR ROCHMAT","7008_JuneLim",0,0,"0.00"],[910049,"RISYAD YOGI AULIA","7009_CoryF",0,0,"0.00"],[909889,"Manuel Crimi","8001_VladymyrYurkevych",0,0,"0.00"],[909865,"Dario Capra","8001_MarioRomeo_CPA",0,0,"0.00"],[909762,"ADI TENNY SAMUNA TALAN","7009_LeoP",0,0,"0.00"],[909656,"SODIQ PRAYOGO","7009_CoryF",0,0,"0.00"],[909134,"JEMZ ANDRE RATU EDO","7008_KathyTang",0,0,"0.00"],[908840,"ZI HEAN FAN","7008_JuneLim",0,0,"0.00"],[908799,"SITI NURAIDA","7009_ChristyH",0,0,"0.00"],[908647,"Ardian Wicaksono","7009_LeoP",0,0,"0.00"],[908451,"EMANG JOHNNY","2003_JoannaYang_Leads",0,0,"0.00"],[908431,"ZHI WENG CHAN","6006_HugoHuang",0,0,"0.00"],[908424,"FATHIR SUKRY HAMDANI","7009_ChristyH",0,0,"0.00"],[908416,"SYAUKI KAMAL BIN ABDULLAH","7009_LeoP",0,0,"0.00"],[908336,"YI TENG KONG","2005_CollinHsieh",0,0,"0.00"],[908322,"Jihan Hazard Ramadhan","7001_AdrielSulaeman",0,0,"0.00"],[908305,"Nattasit Trinkajee","7001_JamiePhetsamone",0,0,"0.00"],[908282,"MOHAMED IBRAHIM NAYED","8001_PolysChristoforou",0,0,"0.00"],[908175,"TIEN DAT NGUYEN","7006_NellyV",0,0,"0.00"],[908094,"Ahmad Nazril","7008_JazzYap",0,0,"0.00"],[908076,"Stanislaus Stan","7009_LeoP",0,0,"0.00"],[907777,"Choon yan Lim","6003_DanielYang",0,0,"0.00"],[907701,"le ling kah","6001_AriaWang",0,0,"0.00"],[907559,"Nor Rachmad","7009_LeoP",0,0,"0.00"],[906763,"VALENTIN FLORIN OPREA","8001_PolysChristoforou",0,0,"0.00"],[906698,"YEOH HUAY JEN SHANICE","2005_LorraineChiang",0,0,"0.00"],[906693,"CHEE SEONG GOH","6006_TwinkleJi",0,0,"0.00"],[906647,"YEAN NEE NG","6001_JorainQiao",0,0,"0.00"],[906622,"Asep Suhendar","7009_ChristyH",0,0,"0.00"],[906312,"MUHAMMAD HABIBY AL ASYRAF","7001_AndySukiswan",0,0,"0.00"],[906271,"muhammad choiruddin","7009_ChristyH",0,0,"0.00"],[905722,"KIN KWOK KAW","2005_JohnHuang",0,0,"0.00"],[905465,"GALUH DWI INDRAPRAMANA","7009_ChristyH",0,0,"0.00"],[905118,"NASIBJON USUBJON UGLI IKROMOV","6001_JustinLiang",0,0,"0.00"],[904971,"LEE YUAN XIANG EDDI","7001_AfiqJohan",0,0,"0.00"],[904886,"ARIF MUHAMMAD SOLEH","7001_AdrielSulaeman",0,0,"0.00"],[904783,"Ahmad dani","7009_CoryF",0,0,"0.00"],[904452,"MUHAMMAD KHAIRIL WAFA","7009_CoryF",0,0,"0.00"],[904019,"Kevin Hauser","8001_NickHaring",0,0,"0.00"],[903816,"WARAKORN CHAIPANYA","7001_JamiePhetsamone",0,0,"0.00"],[903638,"KOLSON ABEL RESTIVO","8001_DanielKruger",0,0,"0.00"],[903510,"GUSTI BAGUS RUSWIANDANU","7001_AndySukiswan",0,0,"0.00"],[903196,"AHMAD LUTFI NI&#39;AM","7001_AndySukiswan",0,0,"0.00"],[903158,"Agostino Lanzino","8001_VladymyrYurkevych",0,0,"0.00"],[903111,"AHMAD ROBY RIZQAN","7009_CoryF",0,0,"0.00"],[902817,"SAM TAGUMA KAWENGA","6001_KathyCheng",0,0,"0.00"],[902786,"Triadi Nugroho","7001_AndySukiswan",0,0,"0.00"],[902442,"RASWA RASWA","7001_RivaMardiana",0,0,"0.00"],[902436,"Jing Kang Koh","2002_WanlingLiu_Leads",0,0,"0.00"],[902416,"TYSAIAH DAMIEN LUMSDEN BRYAN","8001_PolysChristoforou",0,0,"0.00"],[902277,"Joko Priyono","7009_HendriC",0,0,"0.00"],[902218,"CORRADO SALVATORE","8001_VladymyrYurkevych",0,0,"0.00"],[902007,"Chi Duc Nguyen","8001_PolysChristoforou",0,0,"0.00"],[901585,"Sebastian Horvath","8001_LovroBanfic",0,0,"0.00"],[901533,"Muhammad Bilal","7001_AndySukiswan",0,0,"0.00"],[901439,"Herlina Herlina","7009_LeoP",0,0,"0.00"],[901157,"ANDRIAN SURYA PERMANA","7009_ChristyH",0,0,"0.00"],[901103,"SUEPSAK AINSI","7007_TideN",0,0,"0.00"],[900979,"Pujo Anggoro","7001_AndySukiswan",0,0,"0.00"],[900959,"CHANG YU GIOVANNI WANG","8001_VladymyrYurkevych",0,0,"0.00"],[900836,"Krzysztof Zebrowski","6001_VioletChen",0,0,"0.00"],[900827,"Michael Pfaffenrot","8001_NickHaring",0,0,"0.00"],[900681,"Leotrim Krasniqi","8001_MarioRomeo",0,0,"0.00"],[900412,"KAM YAN WONG","6006_TwinkleJi",0,0,"0.00"],[900361,"RUSAIDA AL ADHA","7001_AndySukiswan",0,0,"0.00"],[900322,"Rofin Lim","7009_ChristyH",0,0,"0.00"],[900234,"Bambang Cahbiantoro","7009_HendriC",0,0,"0.00"],[900086,"RICZA MAULIANA","7009_CoryF",0,0,"0.00"],[900029,"BOON TIAP ANG","2005_LorraineChiang",0,0,"0.00"],[899903,"MUHAMMAD BASHIR BIN SALLEH","7008_JazzYap",0,0,"0.00"],[899658,"Rapi Hidayat","7001_RivaMardiana",0,0,"0.00"],[899635,"OOI KEAN SIONG DANIEL","7001_StevenTan",0,0,"0.00"],[899580,"GIAN LUCA SCANO","8001_MarioRomeo",0,0,"0.00"],[899507,"Parmin Parmin","7001_RivaMardiana",0,0,"0.00"],[899403,"GATOT HARIO SENTONO","7001_RivaMardiana",0,0,"0.00"],[899399,"ABDUL HAIR","7001_AndySukiswan",0,0,"0.00"],[899167,"julius chandra","7009_HendriC",0,0,"0.00"],[898981,"MARTHA FLORINCE HUTAPEA","7008_ZooTeoh",0,0,"0.00"],[898928,"FEBRIANTO TRI AJI PAMUNGKAS","7009_CoryF",0,0,"0.00"],[898876,"IMAM MUSLIM S KOM","7009_CoryF",0,0,"0.00"],[898834,"Bayu Gunawan","7009_ChristyH",0,0,"0.00"],[898753,"ILHAM JAYA MT","7009_LeoP",0,0,"0.00"],[898731,"HENDRAWAN SUPRIANTO","7008_JuneLim",0,0,"0.00"],[898688,"XIN NEE LIM","2005_KreedTseng",0,0,"0.00"],[898670,"Patsorn Nootjaroen","7007_OrmP",0,0,"0.00"],[898468,"Mohd Afiq Bin Abd Hadi","8001_DimasPutra",0,0,"0.00"],[898392,"Enrico Ianniello","8001_MarioRomeo",0,0,"0.00"],[898342,"LUHUR BUDIANTO NUGROHO","7001_RivaMardiana",0,0,"0.00"],[898252,"Darius Darius","7008_FelixLai",0,0,"0.00"],[898086,"XIN YI CHIA","1001_JinA",0,0,"0.00"],[898077,"Paolo Dionesalvi","8001_MarioRomeo",0,0,"0.00"],[898071,"songsak sujit","7007_EveS",0,0,"0.00"],[898049,"ARDIANSYAH ARDIANSYAH","7008_JuneLim",0,0,"0.00"],[897848,"SEIK PING SHENG JASON","7001_StevenTan",0,0,"0.00"],[897797,"R M ANDHIKA MUCHTAR","7009_LeoP",0,0,"0.00"],[897051,"TECK LEONG TEH","6001_JanetZhang",0,0,"0.00"],[896905,"TATAK IMAN MAULUDIN","7008_FelixLai",0,0,"0.00"],[896881,"Rifky Kamaludin","7001_AdrielSulaeman",0,0,"0.00"],[896809,"siti mulyaningrum","7009_LeoP",0,0,"0.00"],[896792,"MUHAMMAD HABIBY ALASYRAF","7001_AndySukiswan",0,0,"0.00"],[896758,"izwan hadi","7001_AdrielSulaeman",0,0,"0.00"],[896745,"Ivan Raimondi","8001_MarioRomeo_CPA",0,0,"0.00"],[896735,"SUCITRA RAHAYU","7009_CoryF",0,0,"0.00"],[896429,"HADIANOOR HADIANOOR","7001_AndySukiswan",0,0,"0.00"],[896423,"MOHD RASYIDIE BIN ASIMIN","2003_JoannaYang_Leads",0,0,"0.00"],[896344,"Anuchana pindavanija","7007_TumM",0,0,"0.00"],[896305,"NENENG NENENG","7009_CoryF",0,0,"0.00"],[896290,"ARDIANSYAH ARDIANSYAH","7008_JuneLim",0,0,"0.00"],[896285,"Rachmat Hidayat","7009_HendriC",0,0,"0.00"],[896238,"ARDIANSYAH ARDIANSYAH","7008_JuneLim",0,0,"0.00"],[896187,"Shu Kang Chew","7008_JuneLim",0,0,"0.00"],[896184,"MUHAMMAD RIZKY ANUGRAH","7009_CoryF",0,0,"0.00"],[896092,"Muzamil Azhar","7009_AndreaS",0,0,"0.00"],[896073,"THANAPHON KAMPHAENGSET","7001_AutoTosthamrom_Leads",0,0,"0.00"],[896054,"RIZKY SAPUTRA","7009_CoryF",0,0,"0.00"],[896003,"ANGGORO GURUH PAMBUDI","7009_CoryF",0,0,"0.00"],[895913,"RAYNALDO ALVIAN CENJAYA","7009_LeoP",0,0,"0.00"],[895886,"Saida Shahoud","8001_EricPopowski",0,0,"0.00"],[895798,"Dursun Baldemir","8001_EricPopowski",0,0,"0.00"],[895745,"Angiolino Porteri","8001_VladymyrYurkevych",0,0,"0.00"],[895477,"Oey Tjiong Gwan","7009_LeoP",0,0,"0.00"],[895406,"HERMAN HERMAN","7008_JuneLim",0,0,"0.00"],[895367,"WAN HUI GOH","6001_JanetZhang",0,0,"0.00"],[895133,"JESSICA CHRISTY HELLENSKI","7001_AdrielSulaeman",0,0,"0.00"],[895029,"Nopparat chotirat","7007_OrmP",0,0,"0.00"],[895010,"MOHAMAD FAHMIN HIOLA","7001_AndySukiswan",0,0,"0.00"],[894974,"PURWANTORO PURWANTORO","7001_RivaMardiana",0,0,"0.00"],[894833,"Maxim May","8001_EsterSoriano",0,0,"0.00"],[894819,"eko junadi","7009_ChristyH",0,0,"0.00"],[894728,"WEI LOON FOO","2002_KittyWu_Leads",0,0,"0.00"],[894698,"MOHD SUFIZAL BIN ABDUL AZIZ","7001_HannonCheah",0,0,"0.00"],[894680,"Soranat Amsri","7007_TooktaC",0,0,"0.00"],[894598,"FITRI FIDAYATI","7009_HendriC",0,0,"0.00"],[894593,"Bhubodin Samanrak","7001_AutoTosthamrom_Leads",0,0,"0.00"],[894480,"Cheng Wei Ong","2005_LorraineChiang",0,0,"0.00"],[894460,"King Valen Stevano Suseno","7009_CoryF",0,0,"0.00"],[894426,"HARYO KUSUMO PRABOWO","7009_CoryF",0,0,"0.00"],[894384,"HARNO DAMANIK","7009_ChristyH",0,0,"0.00"],[894303,"Risan Widhi FANTONI","7008_ZooTeoh",0,0,"0.00"],[894277,"ARDIANSYAH ARDIANSYAH","7008_JuneLim",0,0,"0.00"],[894095,"Ming Jun Tham","7001_StevenTan",0,0,"0.00"],[894063,"TECK WEN BEH","7001_StevenTan",0,0,"0.00"],[894042,"CAHYADI GUNAWAN","7009_HendriC",0,0,"0.00"],[893982,"DIMAS ARI PRABUDI","7008_JazzYap",0,0,"0.00"],[893918,"Viralkumar Rajendrabhai Mochi","8001_DanielKruger_Leads",0,0,"0.00"],[893882,"ADE ANDRIANA","7001_AndySukiswan",0,0,"0.00"],[893853,"ANDREA PINNA","8001_MarioRomeo_CPA",0,0,"0.00"],[893847,"Nicholas Nobile","8001_Office_SeanAcosta",0,0,"0.00"],[893823,"JATUPORN RUNGROJSIRIKUL","7001_AutoTosthamrom_Leads",0,0,"0.00"],[893804,"lorenzo debiasi","8001_VladymyrYurkevych",0,0,"0.00"],[893790,"MARIO GAROFALO","8001_DanielKruger_Leads",0,0,"0.00"],[893745,"ILHAM AGUS PRASETYO","7009_CoryF",0,0,"0.00"],[893739,"FX ANDY SUTRISNO","7001_AndySukiswan",0,0,"0.00"],[893561,"KITTIPONG CHANTATHANAWONG","7007_ZeenP",0,0,"0.00"],[893538,"SIN YEE LEONG","2005_CollinHsieh",0,0,"0.00"],[893467,"Martinus Halawa","7009_AndreaS",0,0,"0.00"],[893456,"Chun Fai Lim","7008_KathyTang",0,0,"0.00"],[893418,"Kasiadi Kasiadi","7009_HendriC",0,0,"0.00"],[893367,"Ernest Aditya","7009_CoryF",0,0,"0.00"],[893237,"SHALEWA OLAIDE APATA","8001_DimasPutra",0,0,"0.00"],[893225,"GAYUH CITRA RAMANDA","7009_LeoP",0,0,"0.00"],[893220,"NENG YUNI SRI WAHYUNI","7009_ChristyH",0,0,"0.00"],[893178,"Antonio Salvatore","8001_MarioRomeo",0,0,"0.00"],[893165,"christian consalvi","8001_DanielKruger_Leads",0,0,"0.00"],[893017,"RAVADIKA EVAN PUTRA","7009_ChristyH",0,0,"0.00"],[892949,"Malik Ridwansyah","7008_JazzYap",0,0,"0.00"],[892882,"Marco Aquino","8001_MarioRomeo",0,0,"0.00"],[892819,"Lizen Cendrick","7009_LeoP",0,0,"0.00"],[892779,"THANIWAN TAGOON","7001_AutoTosthamrom_Leads",0,0,"0.00"],[892778,"WEI KHENG CHUAH","2005_CiciHung",0,0,"0.00"],[892777,"edoardo scicchitano","7009_ChristyH",0,0,"0.00"],[892773,"CHOOCHAT HONGASA","7001_AutoTosthamrom_Leads",0,0,"0.00"],[892753,"ANDI DZARAL AL GHIFARI","7009_HendriC",0,0,"0.00"],[892724,"Asep Sigit","7009_AndreaS",0,0,"0.00"],[892618,"Muhammad agusto safardin Pane","7009_ChristyH",0,0,"0.00"],[892542,"kannika chasombat","7007_OrmP",0,0,"0.00"],[892440,"Poespita Anggraeni","7001_RivaMardiana",0,0,"0.00"],[892338,"M MEGAHBIRRULLAH","7008_JuneLim",0,0,"0.00"],[892331,"CHING CHING OOI","1021_LucyZhang",0,0,"0.00"],[892311,"RAHMAT TAUFIQ KURNIAWAN","7009_CoryF",0,0,"0.00"],[892227,"SADARU DEVVMINA DODANGODA ARACHCHIGE","7001_MichelyNguyen",0,0,"0.00"],[892217,"Idang Angsana","7009_LeoP",0,0,"0.00"],[892200,"RINO AGUS SAPUTRA","7009_LeoP",0,0,"0.00"],[892177,"Janyaphorn Yotsing","7007_KobA",0,0,"0.00"],[892086,"THIRAPHONG KHIEWKASEM","7007_GotO",0,0,"0.00"],[891991,"HUI KONG CHAI","1001_JinA",0,0,"0.00"],[891896,"Auttapon Thongnak","7007_EveS",0,0,"0.00"],[891889,"MOHAMED EI BOUDAATI","8001_MarioRomeo",0,0,"0.00"],[891865,"LING LI CHEAH","2005_LorraineChiang",0,0,"0.00"],[891780,"Ali Fahmi","7009_CoryF",0,0,"0.00"],[891649,"NUNZIO D&#39;AMICO","8001_MarioRomeo",0,0,"0.00"],[891623,"JAN PETERSON","7009_JerryR",0,0,"0.00"],[891602,"Moh Fadhilun Najib","7009_LeoP",0,0,"0.00"],[891534,"Trust Panich","7001_AutoTosthamrom",0,0,"0.00"],[891510,"GEDE ERA ROPIAWAN","7008_JuneLim",0,0,"0.00"],[891467,"jagat Wilantara","7009_ChristyH",0,0,"0.00"],[891358,"RAUL FLORIN IODI","6001_KathyCheng",0,0,"0.00"],[891344,"Nicolas Vezzaro","8001_VladymyrYurkevych",0,0,"0.00"],[891308,"Frederick Tjokro","7009_CoryF",0,0,"0.00"],[891297,"Edvige Beltrami","8001_VladymyrYurkevych",0,0,"0.00"],[891254,"Taufiqur Rahman","7009_TheresiaL",0,0,"0.00"],[891161,"anggita husada","7009_CoryF",0,0,"0.00"],[891105,"Eddy Santoso","7009_CoryF",0,0,"0.00"],[890909,"BUDIMAN BUDIMAN","7009_ChristyH",0,0,"0.00"],[890858,"Abdul Latif","7001_RivaMardiana",0,0,"0.00"],[890794,"SAYED MID","8001_VladymyrYurkevych",0,0,"0.00"],[890685,"Bernadus Wahono Priyopratomo","7009_ChristyH",0,0,"0.00"],[890656,"VINO VITO JULIO","7001_AdrielSulaeman",0,0,"0.00"],[890633,"JIN FU YONG","7001_StevenTan",0,0,"0.00"],[890489,"ROBERTO PALMIERI","8001_EsterSoriano",0,0,"0.00"],[890465,"ARIDIKA ARYA SAPUTRA","7009_LeoP",0,0,"0.00"],[890456,"MUHAMAD ALBARIGI ABDILLAH","7009_LeoP",0,0,"0.00"],[890444,"MUHAMMAD YASIN","7009_ChristyH",0,0,"0.00"],[890412,"VELI GUERSEL","7001_MichelyNguyen",0,0,"0.00"],[890410,"Heru Widodo","7009_HendriC",0,0,"0.00"],[890334,"RIAN NURHIDAYAT","7009_AndreaS",0,0,"0.00"],[890324,"AZZAM NAUFAL MUADZ","7009_HendriC",0,0,"0.00"],[890229,"NOVAL RUBEN DEWASA SIMANJUNTAK","7009_CoryF",0,0,"0.00"],[890200,"DENY ADYTIA AFANDI","7009_CoryF",0,0,"0.00"],[890191,"ALEXIS NICOLAY NESCI","8001_MarioRomeo",0,0,"0.00"],[889930,"JIA JIA LIM","2002_KittyWu",0,0,"0.00"],[889867,"MOHAMMAD RIFQI SHIDQI ATHIRAHSYAH","7009_LeoP",0,0,"0.00"],[889861,"Dewangga Dias Prayoga","7008_JuneLim",0,0,"0.00"],[889860,"Nurul Argianto","7009_LeoP",0,0,"0.00"],[889845,"SAYI BIN LEONG","7008_FelixLai",0,0,"0.00"],[889828,"RINDANG DWI SETIAWAN","7001_AndySukiswan",0,0,"0.00"],[889743,"TEK WEI WANG","2005_AmberGao",0,0,"0.00"],[889739,"ASBI ASBI","7001_AndySukiswan",0,0,"0.00"],[889726,"EDISON EDISON","7009_LeoP",0,0,"0.00"],[889718,"CHOON HAW BEH","1003_JimZhang",0,0,"0.00"],[889700,"Nurul Argianto","7009_LeoP",0,0,"0.00"],[889698,"Jerricco Alexander","7001_AfiqJohan",0,0,"0.00"],[889602,"MUHAMMAD LUBAB AFIFI","7009_TheresiaL",0,0,"0.00"],[889597,"PUTRA BIMA AUUA","7009_CoryF",0,0,"0.00"],[889458,"BAHYUDDIN BAHYUDDIN","7009_CoryF",0,0,"0.00"],[889452,"DALVIN IKHSAN SEPTIANSYAH","7008_ZooTeoh",0,0,"0.00"],[889340,"Prince Sharma","8001_TrevorHoworth",0,0,"0.00"],[889331,"LALU TAUFIK HIDAYAT","7001_AdrielSulaeman",0,0,"0.00"],[889273,"CHINNAPHAT CHAINAT","7001_JamiePhetsamone",0,0,"0.00"],[889260,"MUHAMMAD IHWAN","7001_AdrielSulaeman",0,0,"0.00"],[889257,"Sitthisak Dongsuriyan","7007_IngIngP",0,0,"0.00"],[889143,"RAMDHANI AHMAD FARIZ PUTRA SETIAWAN","7009_LeoP",0,0,"0.00"],[888973,"GIOVANNI CALABRETTA","8001_MarioRomeo",0,0,"0.00"]];
+
+function populateTable(data, bodyId, type) {
+  const body = document.getElementById(bodyId);
+  let html = '';
+  data.forEach(r => {
+    if(type === 'invitee') {
+      html += '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[3]+'</td><td>'+r[2]+'</td><td>'+r[4]+'</td><td>$'+r[5].toLocaleString('en-US',{minimumFractionDigits:2})+'</td><td>'+(r[6]>0?'$'+r[6].toFixed(2):'--')+'</td></tr>';
+    } else {
+      html += '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>';
+    }
+  });
+  body.innerHTML = html;
+}
+populateTable(inviteeData, 'inviteeBody', 'invitee');
+populateTable(inviterData, 'inviterBody', 'inviter');
+
+function toggleCollapse(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+// --- RAW DATA SEARCH ---
+function filterTable(tableId, query) {
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  const q = query.toLowerCase();
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+function sortTable(col) {
+  const table = document.getElementById('teamTable');
+  const rows = Array.from(table.querySelectorAll('tbody tr'));
+  const dir = table.dataset.sortDir === 'asc' ? 'desc' : 'asc';
+  table.dataset.sortDir = dir;
+  rows.sort((a,b) => {
+    let av = a.cells[col].textContent.replace(/[$,%]/g,'').replace(/,/g,'');
+    let bv = b.cells[col].textContent.replace(/[$,%]/g,'').replace(/,/g,'');
+    av = isNaN(av) ? av : parseFloat(av);
+    bv = isNaN(bv) ? bv : parseFloat(bv);
+    return dir === 'asc' ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
+  });
+  rows.forEach(r => table.querySelector('tbody').appendChild(r));
+}
+
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+});
+
+const cf = { family: "'Plus Jakarta Sans',sans-serif" };
+new Chart(document.getElementById('ftdChart'), {type:'bar',data:{labels:['$1–50','$51–100','$101–200','$201–500','$501–1,000','$1,000+'],datasets:[{data:[3, 44, 25, 38, 25, 28],backgroundColor:['#B0B8D1','#00B3EB','#001A80','#000B50','#001A80','#0A0A3A'],borderRadius:6,barPercentage:0.7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#EEF0F5'},ticks:{font:{size:10}}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+new Chart(document.getElementById('monthlyChart'), {type:'bar',data:{labels:["Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"],datasets:[{label:'Referrals',data:[13, 23, 19, 31, 25, 15, 19, 15, 29, 16, 22, 22, 26, 23, 33, 31, 27, 25],backgroundColor:'rgba(0,179,235,0.2)',borderColor:'#00B3EB',borderWidth:1.5,borderRadius:6,barPercentage:0.6,yAxisID:'y'},{label:'FTD ($)',data:[350, 3615, 1980, 10964, 4444, 4499, 4014, 1250, 8173, 3472, 10509, 2231, 18849, 3098, 10455, 24071, 2306, 4753],type:'line',borderColor:'#000B50',backgroundColor:'rgba(0,11,80,0.05)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#000B50',tension:0.3,fill:true,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{font:{size:11,weight:'600'},padding:20}}},scales:{y:{position:'left',grid:{color:'#EEF0F5'},title:{display:true,text:'Referrals',font:{size:10}}},y1:{position:'right',grid:{display:false},title:{display:true,text:'FTD (USD)',font:{size:10}}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('regionMonthlyChart'), {type:'line',data:{labels:["Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"],datasets:[{label:'Global/Europe',data:[350, 3615, 1980, 10849, 3255, 4427, 3014, 1000, 673, 3472, 10509, 2231, 17703, 1217, 9455, 21496, 1943, 4753],borderColor:'#000B50',backgroundColor:'rgba(0,11,80,0.08)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#000B50',tension:0.3,fill:true},{label:'Thailand',data:[0, 0, 0, 0, 0, 0, 0, 0, 7000, 0, 0, 0, 0, 0, 0, 0, 0, 0],borderColor:'#00B3EB',backgroundColor:'rgba(0,179,235,0.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#00B3EB',tension:0.3,fill:true},{label:'Other',data:[0, 0, 0, 115, 1188, 73, 1000, 250, 500, 0, 0, 0, 1146, 1881, 1000, 2575, 363, 0],borderColor:'#CC1042',backgroundColor:'rgba(204,16,66,0.08)',borderWidth:2,pointRadius:3,pointBackgroundColor:'#CC1042',tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{font:{size:11,weight:'600'},padding:20}},tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()}}}},scales:{y:{position:'left',grid:{color:'#EEF0F5'},title:{display:true,text:'FTD (USD)',font:{size:10}},ticks:{callback:function(v){return '$'+v.toLocaleString()}}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('depRateChart'), {type:'line',data:{labels:["Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"],datasets:[{label:'Deposit Rate %',data:[30.8, 52.2, 31.6, 35.5, 36.0, 60.0, 47.4, 40.0, 41.4, 43.8, 36.4, 31.8, 50.0, 34.8, 33.3, 51.6, 18.5, 40.0],borderColor:'#00B3EB',backgroundColor:'rgba(0,179,235,0.1)',fill:true,tension:0.3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:cf}}},scales:{y:{beginAtZero:true,max:100,ticks:{font:cf,callback:v=>v+'%'}},x:{ticks:{font:cf}}}}});
+new Chart(document.getElementById('regionChart'), {type:'bar',data:{labels:['Global/Europe','Thailand','Other'],datasets:[{label:'Invitees',data:[340,14,60],backgroundColor:'#E2E6EF',borderRadius:6},{label:'Depositors',data:[138,8,17],backgroundColor:'#00B3EB',borderRadius:6},{label:'Completed',data:[20,8,3],backgroundColor:'#000B50',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:cf}}},scales:{y:{beginAtZero:true,ticks:{font:cf}},x:{ticks:{font:cf}}}}});
+</script></body></html>
